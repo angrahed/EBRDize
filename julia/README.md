@@ -2,16 +2,16 @@
 
 [![Julia CI](https://github.com/angrahed/EBRDize/actions/workflows/julia-CI.yml/badge.svg)](https://github.com/angrahed/EBRDize/actions/workflows/julia-CI.yml)
 
-> Part of the **[EBRDize family](../)** — the same tool in
+> Part of the [EBRDize family](../): the same tool in
 > [Julia](../julia) · [R](../r) · [Stata](../stata), generated from one source of truth.
 
-Harmonize countries in the **EBRD** (European Bank for Reconstruction and Development)
+Harmonize countries in the EBRD (European Bank for Reconstruction and Development)
 style and add EBRD indicators and group variables to any
 [Tables.jl](https://github.com/JuliaData/Tables.jl) table.
 
-> **Status**: pre-release. API may change.
+> Status: pre-release. The API may still change.
 
-Given a table with one country column — in ISO2, ISO3, or country-name form —
+Given a table with one country column (in ISO2, ISO3, or country-name form),
 `EBRDize` adds a Country-of-Operation dummy, an EBRD-spelled country name, the
 official EBRD region group, the *Transition Report* group, and a combined group
 column. Country harmonization (ISO2 ↔ ISO3 ↔ name) is delegated to the sibling
@@ -55,23 +55,24 @@ combined_group("UKR")                  # "EBRD Emerging Europe"
 | `transition_group` | *Transition Report* group (EBRD-EU, Western Balkans, …) |
 | `combined_group` | EBRD-EU / EBRD Emerging Europe / advanced comparator / IMF EMMIEs / IMF LIDCs |
 
-Non-COO **comparator** groups (Advanced Europe, Advanced Economies, IMF Advanced
+Non-COO comparator groups (Advanced Europe, Advanced Economies, IMF Advanced
 Economies, IMF EMDEs/EMMIEs/LIDCs, EBRD Emerging Europe) are placed into the region
 and transition columns. The default is Advanced Europe only; selecting overlapping
 groups raises an informative error. Ireland is always excluded from comparators.
 
 ## Notes
 
-- **Input format independence.** ISO2, ISO3, and country names all resolve to the same
-  classification; the scheme is inferred per column, or set `origin_scheme`.
-- **Kosovo.** CountryCodes has no ISO3 for Kosovo, so `EBRDize` adopts `"KOS"`
-  internally and accepts every common code/name (`XKX`, `XK`, `KV`, `RKS`, `"Kosovo"`,
-  …) as input.
-- **Performance.** Resolution runs once per unique value; each column is then a lookup.
+- ISO2, ISO3, and country names all resolve to the same classification; the scheme is
+  inferred per column, or set `origin_scheme` to fix it.
+- CountryCodes has no ISO3 for Kosovo, so `EBRDize` adopts `"KOS"` internally and
+  accepts every common code or name (`XKX`, `XK`, `KV`, `RKS`, `"Kosovo"`, and so on)
+  as input.
+- Resolution runs once per unique value, and each column is then a lookup, so it stays
+  fast on large tables.
 
 ## Documentation
 
-See [`docs/src/`](docs/src/) — getting started, groups & comparators, Tables.jl
+See [`docs/src/`](docs/src/) for getting started, groups and comparators, Tables.jl
 integration, and the API reference.
 
 ## License

@@ -7,10 +7,10 @@
 [![R-CMD-check](https://github.com/angrahed/EBRDize/actions/workflows/r-cmd-check.yaml/badge.svg)](https://github.com/angrahed/EBRDize/actions/workflows/r-cmd-check.yaml)
 <!-- badges: end -->
 
-> Part of the **[EBRDize family](../)** — the same tool in
+> Part of the [EBRDize family](../): the same tool in
 > [Julia](../julia) · [R](../r) · [Stata](../stata).
 
-Harmonize countries in the **EBRD** (European Bank for Reconstruction and
+Harmonize countries in the EBRD (European Bank for Reconstruction and
 Development) style and add EBRD indicators and group variables to a data
 frame. `EBRDize` is the R companion to the Julia package `EBRDize.jl`, and
 delegates country-code/name harmonization to
@@ -26,7 +26,7 @@ pak::pak("angrahed/EBRDize/r")
 
 ## Usage
 
-`df %>% ebrdize()` returns the data frame with five columns added — the
+`df %>% ebrdize()` returns the data frame with five columns added; the
 country column is auto-detected:
 
 ``` r
@@ -57,8 +57,8 @@ ebrdize(df, comparators = "Advanced Economies")
 | `combined_group` | EBRD-EU / EBRD Emerging Europe / advanced / IMF EMMIEs / IMF LIDCs |
 
 It works the same on a tibble, a `data.table` (returns a modified copy,
-leaving the original untouched), and a duckdb table — a lazy `dbplyr`
-table (joined back in SQL, stays lazy) or a `duckplyr` frame.
+leaving the original untouched), and a duckdb table, whether that is a
+lazy `dbplyr` table (joined back in SQL, stays lazy) or a `duckplyr` frame.
 
 Vectorised helpers are handy inside `mutate()` / `data.table`:
 
@@ -73,14 +73,14 @@ ebrd_region(c("DEU", "POL"))
 
 ## Notes
 
-- **Input format independence** — ISO2, ISO3, and country names all
-  classify the same; set `origin` to skip guessing.
-- **Comparators** — non-COO countries are placed into the selected
-  `comparators` groups (default Advanced Europe; Ireland always
-  excluded). Overlapping selections error.
-- **Kosovo** has no ISO3 in `countrycode`; `EBRDize` accepts every
-  common form (`XKX`, `XK`, `KV`, `"Kosovo"`, …) and classifies it
-  correctly.
+- ISO2, ISO3, and country names all classify the same, so formats can
+  be mixed; set `origin` to skip the format guessing.
+- Non-COO countries are placed into the selected `comparators` groups
+  (default Advanced Europe, with Ireland always excluded). Overlapping
+  selections raise an error.
+- Kosovo has no ISO3 in `countrycode`, so `EBRDize` accepts every
+  common form (`XKX`, `XK`, `KV`, `"Kosovo"`, and so on) and classifies
+  it correctly.
 
 ## License
 

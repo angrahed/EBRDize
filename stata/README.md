@@ -1,21 +1,21 @@
 # EBRDize (Stata)
 
-> Part of the **[EBRDize family](../)** — the same tool in
+> Part of the [EBRDize family](../): the same tool in
 > [Julia](../julia) · [R](../r) · [Stata](../stata).
 
-Harmonize countries in the **EBRD** (European Bank for Reconstruction and
+Harmonize countries in the EBRD (European Bank for Reconstruction and
 Development) style and add EBRD indicators and group variables to a Stata
 dataset. This is the Stata companion to the Julia (`EBRDize.jl`) and R
 (`EBRDize`) packages.
 
 The command `ebrdize` operates on the dataset in memory and adds five variables,
-keyed on a country variable in **ISO2, ISO3, ISO-numeric, or country-name** form.
+keyed on a country variable in ISO2, ISO3, ISO-numeric, or country-name form.
 Requires Stata 14 or later.
 
 ## Installation
 
-The most reliable route clones the repo and puts the `stata/` folder on the adopath —
-this finds `ebrdize.ado`, the help file, and the bundled reference datasets:
+The most reliable route clones the repo and puts the `stata/` folder on the adopath,
+which finds `ebrdize.ado`, the help file, and the bundled reference datasets:
 
 ```stata
 * in a shell:  git clone https://github.com/angrahed/EBRDize.git
@@ -60,30 +60,30 @@ cannot find its reference datasets.)
 
 ## Options
 
-- `comparators("...")` — space-separated, double-quoted comparator group names placed
+- `comparators("...")`: space-separated, double-quoted comparator group names placed
   into the region and transition columns (default `"Advanced Europe"`). Valid:
   `"Advanced Europe"`, `"Advanced Economies"`, `"IMF Advanced Economies"`, `"IMF EMDEs"`,
   `"IMF EMMIEs"`, `"IMF LIDCs"`, `"EBRD Emerging Europe"`. Overlapping selections error;
   Ireland is always excluded.
-- `advanced("...")` — which advanced bucket `combined_group` uses.
-- `abbreviate` — shorten region labels to CEB/EEC/SEMED/SSA.
-- `prefix(name)` — prepend `name` to the created variable names.
-- `iso3(newvar)` — also save the resolved ISO3 code.
-- `replace` — overwrite the created variables if they exist.
+- `advanced("...")`: which advanced bucket `combined_group` uses.
+- `abbreviate`: shorten region labels to CEB/EEC/SEMED/SSA.
+- `prefix(name)`: prepend `name` to the created variable names.
+- `iso3(newvar)`: also save the resolved ISO3 code.
+- `replace`: overwrite the created variables if they exist.
 
 See `help ebrdize`.
 
 ## Notes
 
-- **Self-contained** — resolution uses a bundled crosswalk (`ebrdize_xwalk.dta`,
-  generated from the R `EBRDize` package via `data-raw/build_xwalk.R`); no external
+- Resolution is self-contained: it uses a bundled crosswalk (`ebrdize_xwalk.dta`,
+  generated from the R `EBRDize` package via `data-raw/build_xwalk.R`), so no external
   commands such as `countrycode`/`kountry` are required. Matching is case- and
-  accent-insensitive over ISO codes and ~25k alternate names, but is exact rather than
-  regex, so heavily garbled free-text may not resolve.
-- **Kosovo** has no official ISO3; `ebrdize` adopts `KOS` and accepts `XKX`, `XK`, `KV`,
-  `RKS`, `"Kosovo"`, etc.
-- **Missing** is `.` for `ebrd_coo` and `""` for the string variables.
-- **Stata 14+** is required for the accented EBRD spellings.
+  accent-insensitive over ISO codes and about 25k alternate names, but it is exact
+  rather than regex, so heavily garbled free text may not resolve.
+- Kosovo has no official ISO3, so `ebrdize` adopts `KOS` and accepts `XKX`, `XK`, `KV`,
+  `RKS`, `"Kosovo"`, and so on.
+- Missing values are `.` for `ebrd_coo` and `""` for the string variables.
+- Stata 14 or later is required for the accented EBRD spellings.
 
 ## License
 
