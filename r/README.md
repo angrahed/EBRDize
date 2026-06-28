@@ -1,0 +1,87 @@
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+# EBRDize
+
+<!-- badges: start -->
+
+[![R-CMD-check](https://github.com/angrahed/EBRDize/actions/workflows/r-cmd-check.yaml/badge.svg)](https://github.com/angrahed/EBRDize/actions/workflows/r-cmd-check.yaml)
+<!-- badges: end -->
+
+> Part of the **[EBRDize family](../)** — the same tool in
+> [Julia](../julia) · [R](../r) · [Stata](../stata).
+
+Harmonize countries in the **EBRD** (European Bank for Reconstruction and
+Development) style and add EBRD indicators and group variables to a data
+frame. `EBRDize` is the R companion to the Julia package `EBRDize.jl`, and
+delegates country-code/name harmonization to
+[`countrycode`](https://vincentarelbundock.github.io/countrycode/).
+
+## Installation
+
+``` r
+# install.packages("pak")
+pak::pak("angrahed/EBRDize/r")
+# or:  remotes::install_github("angrahed/EBRDize", subdir = "r")
+```
+
+## Usage
+
+`df %>% ebrdize()` returns the data frame with five columns added — the
+country column is auto-detected:
+
+``` r
+library(EBRDize)
+
+df <- data.frame(country = c("Kazakhstan", "Germany", "Kosovo", "United States", "Ireland"))
+ebrdize(df, comparators = "Advanced Economies")
+#>         country ebrd_coo     ebrd_name          ebrd_region   transition_group
+#> 1    Kazakhstan        1    Kazakhstan         Central Asia       Central Asia
+#> 2       Germany        0       Germany   Advanced Economies Advanced Economies
+#> 3        Kosovo        1        Kosovo South-eastern Europe    Western Balkans
+#> 4 United States        0 United States   Advanced Economies Advanced Economies
+#> 5       Ireland        0       Ireland                 <NA>               <NA>
+#>         combined_group
+#> 1                 <NA>
+#> 2      Advanced Europe
+#> 3 EBRD Emerging Europe
+#> 4                 <NA>
+#> 5                 <NA>
+```
+
+| Column | Meaning |
+|----|----|
+| `ebrd_coo` | `1` if an EBRD Country of Operation, `0` otherwise, `NA` if unresolved |
+| `ebrd_name` | EBRD-spelled English name (Czechia, Türkiye, Taipei China, …) |
+| `ebrd_region` | Official EBRD region group (CEB, Central Asia, EEC, …) |
+| `transition_group` | *Transition Report* group (EBRD-EU, Western Balkans, …) |
+| `combined_group` | EBRD-EU / EBRD Emerging Europe / advanced / IMF EMMIEs / IMF LIDCs |
+
+It works the same on a tibble, a `data.table` (returns a modified copy,
+leaving the original untouched), and a duckdb table — a lazy `dbplyr`
+table (joined back in SQL, stays lazy) or a `duckplyr` frame.
+
+Vectorised helpers are handy inside `mutate()` / `data.table`:
+
+``` r
+ebrd_coo("Kazakhstan")
+#> [1] 1
+ebrd_name(c("TUR", "TWN", "FRA"))
+#> [1] "Türkiye"      "Taipei China" "France"
+ebrd_region(c("DEU", "POL"))
+#> [1] "Advanced Europe"                       "Central Europe and the Baltic states"
+```
+
+## Notes
+
+- **Input format independence** — ISO2, ISO3, and country names all
+  classify the same; set `origin` to skip guessing.
+- **Comparators** — non-COO countries are placed into the selected
+  `comparators` groups (default Advanced Europe; Ireland always
+  excluded). Overlapping selections error.
+- **Kosovo** has no ISO3 in `countrycode`; `EBRDize` accepts every
+  common form (`XKX`, `XK`, `KV`, `"Kosovo"`, …) and classifies it
+  correctly.
+
+## License
+
+MIT © Anton Grahed

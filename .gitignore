@@ -1,0 +1,25 @@
+# Julia
+julia/Manifest.toml
+**/Manifest.toml
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+julia/docs/build/
+julia/docs/site/
+julia/docs/src/schemes.md
+
+# R
+r/.Rproj.user
+r/.Rhistory
+r/.RData
+r/.Ruserdata
+r/docs/
+r/..Rcheck/
+*.Rcheck/
+
+# Stata / build artifacts
+*.log
+r/data-raw/upstream_csv_scratch/
+
+# macOS
+.DS_Store

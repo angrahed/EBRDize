@@ -1,0 +1,36 @@
+name: Julia CI
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+    paths: ['julia/**', '.github/workflows/julia-CI.yml']
+  pull_request:
+    paths: ['julia/**', '.github/workflows/julia-CI.yml']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test:
+    name: Julia ${{ matrix.version }} - ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.10', 'nightly']
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ matrix.version }}
+      - uses: julia-actions/cache@v2
+      # CountryCodes.jl is not registered yet, so resolve it from its repo, then test
+      # the package living in the julia/ subdirectory.
+      - name: Resolve dependency and test
+        shell: julia --color=yes --project=julia {0}
+        run: |
+          using Pkg
+          Pkg.add(url = "https://github.com/angrahed/CountryCodes.jl")
+          Pkg.test()
