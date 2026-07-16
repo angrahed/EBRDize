@@ -1,7 +1,7 @@
-using EBRDize
+using EBRDo
 using Test
 
-@testset "EBRDize" begin
+@testset "EBRDo" begin
     include("test_reference_data.jl")
     include("test_canonicalize.jl")
     include("test_coo.jl")

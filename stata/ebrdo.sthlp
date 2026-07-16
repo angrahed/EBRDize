@@ -1,22 +1,22 @@
 {smcl}
-{* *! version 0.2.0  ebrdize}{...}
-{viewerjumpto "Syntax" "ebrdize##syntax"}{...}
-{viewerjumpto "Description" "ebrdize##description"}{...}
-{viewerjumpto "Options" "ebrdize##options"}{...}
-{viewerjumpto "Remarks" "ebrdize##remarks"}{...}
-{viewerjumpto "Examples" "ebrdize##examples"}{...}
-{viewerjumpto "Author" "ebrdize##author"}{...}
+{* *! version 0.2.0  ebrdo}{...}
+{viewerjumpto "Syntax" "ebrdo##syntax"}{...}
+{viewerjumpto "Description" "ebrdo##description"}{...}
+{viewerjumpto "Options" "ebrdo##options"}{...}
+{viewerjumpto "Remarks" "ebrdo##remarks"}{...}
+{viewerjumpto "Examples" "ebrdo##examples"}{...}
+{viewerjumpto "Author" "ebrdo##author"}{...}
 {title:Title}
 
 {phang}
-{bf:ebrdize} {hline 2} Harmonize countries in the EBRD style
+{bf:ebrdo} {hline 2} Harmonize countries in the EBRD style
 
 
 {marker syntax}{...}
 {title:Syntax}
 
 {p 8 15 2}
-{cmd:ebrdize} {varname} [{cmd:,} {opt com:parators("namelist")}
+{cmd:ebrdo} {varname} [{cmd:,} {opt com:parators("namelist")}
 {opt adv:anced("name")} {opt abbr:eviate} {opt pre:fix(name)}
 {opt iso3(newvar)} {opt replace}]
 
@@ -29,7 +29,7 @@ alpha-2, alpha-3, numeric, or country-name form.
 {title:Description}
 
 {pstd}
-{cmd:ebrdize} harmonizes the country variable {it:varname} and adds five
+{cmd:ebrdo} harmonizes the country variable {it:varname} and adds five
 variables to the dataset in memory, classifying each country in the style of
 the European Bank for Reconstruction and Development (EBRD):
 
@@ -47,8 +47,8 @@ Taipei China, Hong Kong SAR){p_end}
 Resolution is done with a bundled crosswalk (ISO codes plus a large
 alternate-name dictionary); it requires no external commands. Non-COO countries
 may be placed into comparator groups, controlled by {opt comparators()}.
-{cmd:ebrdize} is the Stata companion to the Julia ({cmd:EBRDize.jl}) and R
-({cmd:EBRDize}) packages.
+{cmd:ebrdo} is the Stata companion to the Julia ({cmd:EBRDo.jl}) and R
+({cmd:EBRDo}) packages.
 
 
 {marker options}{...}
@@ -90,7 +90,7 @@ Ireland is always excluded. Overlapping selections raise an error. Valid names:
 
 {pstd}
 Matching is case-insensitive and accent-insensitive. Kosovo has no official
-ISO3 code; {cmd:ebrdize} adopts {cmd:KOS} and accepts the common aliases
+ISO3 code; {cmd:ebrdo} adopts {cmd:KOS} and accepts the common aliases
 {cmd:XKX}, {cmd:XK}, {cmd:KV}, {cmd:RKS}, and {cmd:"Kosovo"}. Missing/unresolved
 values are returned as {cmd:.} ({bf:ebrd_coo}) and {cmd:""} (the string
 variables). Stata 14 or later is required for the accented names.
@@ -98,7 +98,7 @@ variables). Stata 14 or later is required for the accented names.
 {pstd}
 A numeric {it:varname} is read as its ISO-3166 numeric code, unless it carries a
 value label (e.g. from {help encode:encode}), in which case the labels are decoded
-and matched as names. {cmd:ebrdize} classifies all observations ({bf:if}/{bf:in}/
+and matched as names. {cmd:ebrdo} classifies all observations ({bf:if}/{bf:in}/
 {bf:by:} are not supported), preserves the data's sort order, and leaves the data
 unchanged if it errors (e.g. on overlapping {opt comparators()}).
 
@@ -107,17 +107,17 @@ unchanged if it errors (e.g. on overlapping {opt comparators()}).
 {title:Examples}
 
 {pstd}Add all five columns, auto-detecting the form of {cmd:country}:{p_end}
-{phang2}{cmd:. ebrdize country}{p_end}
+{phang2}{cmd:. ebrdo country}{p_end}
 
 {pstd}Use a different comparator group and abbreviate region labels:{p_end}
-{phang2}{cmd:. ebrdize iso3, comparators("Advanced Economies") abbreviate}{p_end}
+{phang2}{cmd:. ebrdo iso3, comparators("Advanced Economies") abbreviate}{p_end}
 
 {pstd}Select two disjoint comparator groups and also keep the ISO3 code:{p_end}
-{phang2}{cmd:. ebrdize country, comparators("IMF EMMIEs" "IMF LIDCs") iso3(iso3c)}{p_end}
+{phang2}{cmd:. ebrdo country, comparators("IMF EMMIEs" "IMF LIDCs") iso3(iso3c)}{p_end}
 
 
 {marker author}{...}
 {title:Author}
 
 {pstd}Anton Grahed.{p_end}
-{pstd}Part of the EBRDize family of packages (Julia, R, Stata).{p_end}
+{pstd}Part of the EBRDo family of packages (Julia, R, Stata).{p_end}

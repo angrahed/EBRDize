@@ -1,4 +1,4 @@
-using EBRDize
+using EBRDo
 using Test
 
 @testset "EBRD-spelled names" begin

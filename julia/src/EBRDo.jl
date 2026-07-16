@@ -1,11 +1,11 @@
-module EBRDize
+module EBRDo
 
 import CountryCodes
 using Tables
 using PrecompileTools
 
-export ebrdize,
-       ebrdize!,
+export ebrdo,
+       ebrdo!,
        is_ebrd_coo,
        ebrd_name,
        ebrd_region,
@@ -27,4 +27,4 @@ end
 
 include("precompile.jl")
 
-end # module EBRDize
+end # module EBRDo

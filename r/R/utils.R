@@ -1,4 +1,4 @@
-# Helpers shared by the ebrdize() methods: country-column detection, output-name
+# Helpers shared by the ebrdo() methods: country-column detection, output-name
 # resolution, and the backend-agnostic column builder.
 
 default_out_names <- c(
@@ -18,7 +18,7 @@ resolve_out_names <- function(col_names) {
 warn_overwrite <- function(existing, new_names) {
   clash <- intersect(new_names, existing)
   if (length(clash)) {
-    cli::cli_warn("EBRDize: overwriting existing column{?s} {.val {clash}}.")
+    cli::cli_warn("EBRDo: overwriting existing column{?s} {.val {clash}}.")
   }
 }
 
@@ -79,7 +79,7 @@ auto_detect_country <- function(.data) {
   }
   if (is.null(best)) {
     cli::cli_abort(c(
-      "EBRDize: could not detect a country column.",
+      "EBRDo: could not detect a country column.",
       "i" = "Pass {.arg country} naming the column that holds country identifiers."
     ))
   }

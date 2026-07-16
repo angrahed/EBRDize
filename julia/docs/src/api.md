@@ -6,8 +6,8 @@
 ## Umbrella
 
 ```@docs
-ebrdize
-ebrdize!
+ebrdo
+ebrdo!
 ```
 
 ## Classifiers

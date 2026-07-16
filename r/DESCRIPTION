@@ -1,4 +1,4 @@
-Package: EBRDize
+Package: EBRDo
 Title: Harmonize Countries in the EBRD Style
 Version: 0.0.0.9000
 Authors@R:
@@ -28,5 +28,5 @@ Suggests:
     testthat (>= 3.0.0),
     tibble
 Config/testthat/edition: 3
-URL: https://github.com/angrahed/EBRDize, https://github.com/angrahed/EBRDize/tree/main/r
-BugReports: https://github.com/angrahed/EBRDize/issues
+URL: https://github.com/angrahed/EBRDo, https://github.com/angrahed/EBRDo/tree/main/r
+BugReports: https://github.com/angrahed/EBRDo/issues

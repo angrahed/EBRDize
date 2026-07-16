@@ -44,13 +44,13 @@ test_that("auto-detect picks the country column by hint priority", {
                    stringsAsFactors = FALSE)
   d2 <- data.frame(iso3c = c("FRA", "USA"), country = c("KAZ", "DEU"),
                    stringsAsFactors = FALSE)
-  expect_equal(ebrdize(d1)$ebrd_coo, ebrdize(d2)$ebrd_coo) # order-independent
-  expect_equal(ebrdize(d1)$ebrd_coo, c(0L, 0L)) # iso3c wins -> FRA, USA
+  expect_equal(ebrdo(d1)$ebrd_coo, ebrdo(d2)$ebrd_coo) # order-independent
+  expect_equal(ebrdo(d1)$ebrd_coo, c(0L, 0L)) # iso3c wins -> FRA, USA
 })
 
 test_that("overwriting an existing output column warns", {
   df <- data.frame(iso3c = "KAZ", ebrd_coo = 999L, stringsAsFactors = FALSE)
-  expect_warning(ebrdize(df), "overwrit")
+  expect_warning(ebrdo(df), "overwrit")
 })
 
 test_that("explicit origin still restricts the scheme", {

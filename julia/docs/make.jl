@@ -1,11 +1,11 @@
 using Documenter
-using EBRDize
+using EBRDo
 
-DocMeta.setdocmeta!(EBRDize, :DocTestSetup, :(using EBRDize); recursive = true)
+DocMeta.setdocmeta!(EBRDo, :DocTestSetup, :(using EBRDo); recursive = true)
 
 makedocs(;
-    modules = [EBRDize],
-    sitename = "EBRDize.jl",
+    modules = [EBRDo],
+    sitename = "EBRDo.jl",
     authors = "Anton Grahed",
     format = Documenter.HTML(; prettyurls = get(ENV, "CI", "false") == "true"),
     pages = [
@@ -19,5 +19,5 @@ makedocs(;
 )
 
 if get(ENV, "CI", "false") == "true"
-    deploydocs(; repo = "github.com/angrahed/EBRDize", devbranch = "main")
+    deploydocs(; repo = "github.com/angrahed/EBRDo", devbranch = "main")
 end

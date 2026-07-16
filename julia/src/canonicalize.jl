@@ -71,7 +71,7 @@ function _resolve_uniques(uniques; origin_scheme = nothing, warn = true)
     if warn
         bad = [uniques[i] for i in 1:n if ismissing(out[i])]
         isempty(bad) ||
-            @warn "EBRDize: could not resolve $(length(bad)) value(s) to a country" unmatched=bad
+            @warn "EBRDo: could not resolve $(length(bad)) value(s) to a country" unmatched=bad
     end
     return out
 end

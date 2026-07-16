@@ -4,7 +4,7 @@
 # country-name lists (auditable against the IMF/EBRD source documents) and resolved
 # to ISO3 once at load time via CountryCodes.
 #
-# Kosovo has no ISO3 in CountryCodes, so EBRDize adopts "KOS" as its canonical key
+# Kosovo has no ISO3 in CountryCodes, so EBRDo adopts "KOS" as its canonical key
 # (matching the spec's COO table) and accepts every common Kosovo code/name as input.
 
 # ----- EBRD Countries of Operation (ISO3, spec table order) ------------------
@@ -160,7 +160,7 @@ const _COMPARATOR_ORDER = ["Advanced Europe", "Advanced Economies",
 const _COMPARATOR_EXCLUDE = Set(["IRL"])
 
 # ----- Kosovo + name resolution overrides ------------------------------------
-# CountryCodes returns `missing` for these; EBRDize fills them. `_NAME_OVERRIDES`
+# CountryCodes returns `missing` for these; EBRDo fills them. `_NAME_OVERRIDES`
 # is consulted before CountryCodes on every name path (reference lists and input).
 
 const _NAME_OVERRIDES = Dict("Kosovo" => "KOS", "Micronesia" => "FSM",
@@ -220,7 +220,7 @@ function _build_comparator_sets()
         sets[group] = setdiff(codes, _COMPARATOR_EXCLUDE)
     end
     isempty(failures) ||
-        error("EBRDize: comparator names failed to resolve to ISO3: " *
+        error("EBRDo: comparator names failed to resolve to ISO3: " *
               join(("$g => \"$n\"" for (g, n) in failures), ", "))
     sets["EBRD Emerging Europe"] = setdiff(_EMERGING_EUROPE, _COMPARATOR_EXCLUDE)
     return sets
@@ -236,15 +236,15 @@ sets are COO subsets. (Comparator-name resolution is validated by
 """
 function _validate_reference_data()
     Set(keys(_REGION)) == _COO ||
-        error("EBRDize: _REGION keys do not match the COO set")
+        error("EBRDo: _REGION keys do not match the COO set")
     Set(keys(_TRANSITION)) == _COO ||
-        error("EBRDize: _TRANSITION keys do not match the COO set")
+        error("EBRDo: _TRANSITION keys do not match the COO set")
     issubset(_COO, keys(_EBRD_NAME)) ||
-        error("EBRDize: every COO must have an EBRD name: missing " *
+        error("EBRDo: every COO must have an EBRD name: missing " *
               string(setdiff(_COO, keys(_EBRD_NAME))))
-    issubset(_EBRD_EU, _COO) || error("EBRDize: _EBRD_EU must be a subset of COOs")
+    issubset(_EBRD_EU, _COO) || error("EBRDo: _EBRD_EU must be a subset of COOs")
     issubset(_EMERGING_EUROPE, _COO) ||
-        error("EBRDize: _EMERGING_EUROPE must be a subset of COOs")
+        error("EBRDo: _EMERGING_EUROPE must be a subset of COOs")
     return nothing
 end
 

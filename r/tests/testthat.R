@@ -1,4 +1,4 @@
 library(testthat)
-library(EBRDize)
+library(EBRDo)
 
-test_check("EBRDize")
+test_check("EBRDo")

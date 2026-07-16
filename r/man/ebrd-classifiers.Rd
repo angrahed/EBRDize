@@ -56,7 +56,7 @@ group), with \code{NA} for unresolved or out-of-group countries.
 \description{
 Vectorised helpers that classify a vector of country identifiers (ISO2, ISO3, or
 country name) in the EBRD style. They share resolution and reference data with
-\code{\link[=ebrdize]{ebrdize()}} and are convenient inside \code{dplyr::mutate()} or \code{data.table} \verb{:=}.
+\code{\link[=ebrdo]{ebrdo()}} and are convenient inside \code{dplyr::mutate()} or \code{data.table} \verb{:=}.
 }
 \examples{
 ebrd_coo(c("Kazakhstan", "Germany", "Xyz"))

@@ -1,5 +1,5 @@
 # EBRD classifications over a canonical ISO3. Each public function accepts a scalar
-# or a vector and shares the per-ISO3 logic with the `ebrdize` umbrella through the
+# or a vector and shares the per-ISO3 logic with the `ebrdo` umbrella through the
 # `_*_col` builders below.
 
 const _ADVANCED_GROUPS = ("Advanced Europe", "Advanced Economies",
@@ -29,7 +29,7 @@ function _comparator_plan(selected)
     sets = _COMPARATOR_SETS[]
     for g in sel
         haskey(sets, g) || throw(ArgumentError(
-            "EBRDize: unknown comparator group \"$g\". " *
+            "EBRDo: unknown comparator group \"$g\". " *
             "Available: $(ebrd_comparator_groups())"))
     end
     membership = Dict{String, Vector{String}}()
@@ -43,7 +43,7 @@ function _comparator_plan(selected)
             ("$(_display_name(c)) ($c): " * join(gs, " & ")
             for (c, gs) in conflicts), "; ")
         throw(ArgumentError(
-            "EBRDize: comparator groups overlap; each country may fall in at most " *
+            "EBRDo: comparator groups overlap; each country may fall in at most " *
             "one selected group. Conflicts — $detail"))
     end
     return Dict(c => only(gs) for (c, gs) in membership)
@@ -51,7 +51,7 @@ end
 
 function _check_advanced(advanced)
     advanced in _ADVANCED_GROUPS || throw(ArgumentError(
-        "EBRDize: `advanced` must be one of $(collect(_ADVANCED_GROUPS)); got \"$advanced\"."))
+        "EBRDo: `advanced` must be one of $(collect(_ADVANCED_GROUPS)); got \"$advanced\"."))
 end
 
 # ----- Per-ISO3 classifications + column builders ----------------------------

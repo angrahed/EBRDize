@@ -1,4 +1,4 @@
-using EBRDize
+using EBRDo
 using Test
 
 @testset "comparators: default is Advanced Europe only" begin

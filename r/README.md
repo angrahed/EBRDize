@@ -1,18 +1,18 @@
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# EBRDize
+# EBRDo
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/angrahed/EBRDize/actions/workflows/r-cmd-check.yaml/badge.svg)](https://github.com/angrahed/EBRDize/actions/workflows/r-cmd-check.yaml)
+[![R-CMD-check](https://github.com/angrahed/EBRDo/actions/workflows/r-cmd-check.yaml/badge.svg)](https://github.com/angrahed/EBRDo/actions/workflows/r-cmd-check.yaml)
 <!-- badges: end -->
 
-> Part of the [EBRDize family](../): the same tool in
+> Part of the [EBRDo family](../): the same tool in
 > [Julia](../julia) · [R](../r) · [Stata](../stata).
 
 Harmonize countries in the EBRD (European Bank for Reconstruction and
 Development) style and add EBRD indicators and group variables to a data
-frame. `EBRDize` is the R companion to the Julia package `EBRDize.jl`, and
+frame. `EBRDo` is the R companion to the Julia package `EBRDo.jl`, and
 delegates country-code/name harmonization to
 [`countrycode`](https://vincentarelbundock.github.io/countrycode/).
 
@@ -20,20 +20,20 @@ delegates country-code/name harmonization to
 
 ``` r
 # install.packages("pak")
-pak::pak("angrahed/EBRDize/r")
-# or:  remotes::install_github("angrahed/EBRDize", subdir = "r")
+pak::pak("angrahed/EBRDo/r")
+# or:  remotes::install_github("angrahed/EBRDo", subdir = "r")
 ```
 
 ## Usage
 
-`df %>% ebrdize()` returns the data frame with five columns added; the
+`df %>% ebrdo()` returns the data frame with five columns added; the
 country column is auto-detected:
 
 ``` r
-library(EBRDize)
+library(EBRDo)
 
 df <- data.frame(country = c("Kazakhstan", "Germany", "Kosovo", "United States", "Ireland"))
-ebrdize(df, comparators = "Advanced Economies")
+ebrdo(df, comparators = "Advanced Economies")
 #>         country ebrd_coo     ebrd_name          ebrd_region   transition_group
 #> 1    Kazakhstan        1    Kazakhstan         Central Asia       Central Asia
 #> 2       Germany        0       Germany   Advanced Economies Advanced Economies
@@ -78,7 +78,7 @@ ebrd_region(c("DEU", "POL"))
 - Non-COO countries are placed into the selected `comparators` groups
   (default Advanced Europe, with Ireland always excluded). Overlapping
   selections raise an error.
-- Kosovo has no ISO3 in `countrycode`, so `EBRDize` accepts every
+- Kosovo has no ISO3 in `countrycode`, so `EBRDo` accepts every
   common form (`XKX`, `XK`, `KV`, `"Kosovo"`, and so on) and classifies
   it correctly.
 

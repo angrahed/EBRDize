@@ -1,8 +1,8 @@
-# EBRDize.jl
+# EBRDo.jl
 
-[![Julia CI](https://github.com/angrahed/EBRDize/actions/workflows/julia-CI.yml/badge.svg)](https://github.com/angrahed/EBRDize/actions/workflows/julia-CI.yml)
+[![Julia CI](https://github.com/angrahed/EBRDo/actions/workflows/julia-CI.yml/badge.svg)](https://github.com/angrahed/EBRDo/actions/workflows/julia-CI.yml)
 
-> Part of the [EBRDize family](../): the same tool in
+> Part of the [EBRDo family](../): the same tool in
 > [Julia](../julia) · [R](../r) · [Stata](../stata), generated from one source of truth.
 
 Harmonize countries in the EBRD (European Bank for Reconstruction and Development)
@@ -12,7 +12,7 @@ style and add EBRD indicators and group variables to any
 > Status: pre-release. The API may still change.
 
 Given a table with one country column (in ISO2, ISO3, or country-name form),
-`EBRDize` adds a Country-of-Operation dummy, an EBRD-spelled country name, the
+`EBRDo` adds a Country-of-Operation dummy, an EBRD-spelled country name, the
 official EBRD region group, the *Transition Report* group, and a combined group
 column. Country harmonization (ISO2 ↔ ISO3 ↔ name) is delegated to the sibling
 package [CountryCodes.jl](https://github.com/angrahed/CountryCodes.jl).
@@ -22,12 +22,12 @@ package [CountryCodes.jl](https://github.com/angrahed/CountryCodes.jl).
 ```julia
 using Pkg
 Pkg.add(url = "https://github.com/angrahed/CountryCodes.jl")  # dependency, until registered
-Pkg.add(url = "https://github.com/angrahed/EBRDize", subdir = "julia")
+Pkg.add(url = "https://github.com/angrahed/EBRDo", subdir = "julia")
 
-using DataFrames, EBRDize
+using DataFrames, EBRDo
 
 df = DataFrame(country = ["Kazakhstan", "Germany", "Kosovo", "United States", "Ireland"])
-ebrdize(df, :country; comparators = ["Advanced Economies"])
+ebrdo(df, :country; comparators = ["Advanced Economies"])
 # country        ebrd_coo  ebrd_name       ebrd_region       transition_group  combined_group
 # Kazakhstan            1  Kazakhstan      Central Asia      Central Asia      missing
 # Germany               0  Germany         Advanced Eco...   Advanced Eco...   Advanced Economies
@@ -64,7 +64,7 @@ groups raises an informative error. Ireland is always excluded from comparators.
 
 - ISO2, ISO3, and country names all resolve to the same classification; the scheme is
   inferred per column, or set `origin_scheme` to fix it.
-- CountryCodes has no ISO3 for Kosovo, so `EBRDize` adopts `"KOS"` internally and
+- CountryCodes has no ISO3 for Kosovo, so `EBRDo` adopts `"KOS"` internally and
   accepts every common code or name (`XKX`, `XK`, `KV`, `RKS`, `"Kosovo"`, and so on)
   as input.
 - Resolution runs once per unique value, and each column is then a lookup, so it stays
@@ -77,4 +77,4 @@ integration, and the API reference.
 
 ## License
 
-MIT. Note that `EBRDize` depends on `CountryCodes.jl`, which is GPL-3 licensed.
+MIT. Note that `EBRDo` depends on `CountryCodes.jl`, which is GPL-3 licensed.

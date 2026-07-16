@@ -1,4 +1,4 @@
-using EBRDize
+using EBRDo
 using Test
 
 # Conflict detection is data-driven: overlapping comparator selections error, while

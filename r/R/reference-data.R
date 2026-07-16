@@ -1,10 +1,10 @@
 # Reference data for the EBRD classification, ported verbatim from the Julia package
-# EBRDize.jl (src/reference_data.jl). Country-of-Operation membership and the
+# EBRDo.jl (src/reference_data.jl). Country-of-Operation membership and the
 # EBRD/Transition groupings are keyed by ISO3; comparator groups are authored as
 # country-name lists (auditable against the IMF/EBRD source documents) and resolved to
 # ISO3 once, lazily, via the countrycode package.
 #
-# Kosovo has no ISO3 in countrycode, so EBRDize adopts "KOS" as its canonical key and
+# Kosovo has no ISO3 in countrycode, so EBRDo adopts "KOS" as its canonical key and
 # accepts every common Kosovo code/name as input.
 
 # ----- EBRD Countries of Operation (ISO3) ------------------------------------
@@ -186,7 +186,7 @@ comparator_exclude <- "IRL"
 advanced_groups <- c("Advanced Europe", "Advanced Economies", "IMF Advanced Economies")
 
 # ----- Kosovo + name resolution overrides ------------------------------------
-# countrycode returns NA for these; EBRDize fills them. Consulted before countrycode
+# countrycode returns NA for these; EBRDo fills them. Consulted before countrycode
 # on every name path (reference lists and input).
 
 name_overrides <- c(
@@ -220,7 +220,7 @@ build_comparator_sets <- function() {
   }
   if (length(failures)) {
     cli::cli_abort(c(
-      "EBRDize comparator names failed to resolve to ISO3:",
+      "EBRDo comparator names failed to resolve to ISO3:",
       stats::setNames(failures, rep("x", length(failures)))
     ))
   }

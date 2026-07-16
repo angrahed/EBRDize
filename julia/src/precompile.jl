@@ -4,9 +4,9 @@
         # explicitly (CountryCodes' data is loaded as a dependency).
         _ensure_loaded!()
 
-        ebrdize((; iso3c = ["KAZ", "DEU", "KOS", "TUR", "HKG", "USA"]), :iso3c;
+        ebrdo((; iso3c = ["KAZ", "DEU", "KOS", "TUR", "HKG", "USA"]), :iso3c;
             warn = false)
-        ebrdize((; country = ["Kazakhstan", "Germany", "Kosovo"]), :country;
+        ebrdo((; country = ["Kazakhstan", "Germany", "Kosovo"]), :country;
             origin_scheme = :country_name_en,
             comparators = ["Advanced Economies"], warn = false)
 

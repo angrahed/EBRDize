@@ -1,4 +1,4 @@
-using EBRDize
+using EBRDo
 using Test
 
 @testset "fixes: mixed-scheme + case/accent/whitespace" begin
@@ -34,9 +34,9 @@ end
     @test ebrd_region("DEU"; comparators = ["Advanced Europe", "Advanced Europe"]) ==
           "Advanced Europe"
     nt = (iso3c = ["KAZ"],)
-    @test ebrdize(nt, :iso3c; columns = (:coo,),
+    @test ebrdo(nt, :iso3c; columns = (:coo,),
         comparators = ["IMF EMDEs", "IMF EMMIEs"]) isa NamedTuple
-    @test ebrdize(nt, :iso3c; columns = (:combined,),
+    @test ebrdo(nt, :iso3c; columns = (:combined,),
         comparators = ["IMF EMDEs", "IMF EMMIEs"]) isa NamedTuple
     @test_throws ArgumentError ebrd_region("DEU"; comparators = ["IMF EMDEs", "IMF EMMIEs"])
     @test_throws ArgumentError ebrd_region("DEU"; comparators = [:x])
@@ -44,5 +44,5 @@ end
 
 @testset "fixes: overwrite warning" begin
     nt = (iso3c = ["KAZ"], ebrd_coo = [999])
-    @test_logs (:warn,) match_mode=:any ebrdize(nt, :iso3c)
+    @test_logs (:warn,) match_mode=:any ebrdo(nt, :iso3c)
 end

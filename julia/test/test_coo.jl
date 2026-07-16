@@ -1,4 +1,4 @@
-using EBRDize
+using EBRDo
 using Test
 
 @testset "COO indicator" begin
@@ -16,5 +16,5 @@ using Test
         [1, 0, missing])
 
     # Every reference COO is flagged as a COO.
-    @test all(==(1), is_ebrd_coo(collect(EBRDize._COO); origin_scheme = :iso3c))
+    @test all(==(1), is_ebrd_coo(collect(EBRDo._COO); origin_scheme = :iso3c))
 end

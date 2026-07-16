@@ -112,7 +112,7 @@ ebrd_to_iso3 <- function(x, origin = NULL, warn = TRUE) {
     bad <- uniques[is.na(resolved)]
     if (length(bad)) {
       cli::cli_warn(
-        "EBRDize: could not resolve {length(bad)} value{?s} to a country: {.val {bad}}."
+        "EBRDo: could not resolve {length(bad)} value{?s} to a country: {.val {bad}}."
       )
     }
   }

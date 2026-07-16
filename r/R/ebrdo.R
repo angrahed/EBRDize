@@ -1,8 +1,8 @@
 #' Add EBRD classification columns to a data frame
 #'
-#' `ebrdize()` augments a table with EBRD indicators and group variables, keyed on a
+#' `ebrdo()` augments a table with EBRD indicators and group variables, keyed on a
 #' country column (values in ISO2, ISO3, or country-name form). The country column is
-#' auto-detected, so `df %>% ebrdize()` works; pass `country` to name it explicitly.
+#' auto-detected, so `df %>% ebrdo()` works; pass `country` to name it explicitly.
 #'
 #' Columns added (default names): `ebrd_coo` (1 if an EBRD Country of Operation, 0
 #' otherwise, `NA` if unresolved), `ebrd_name` (EBRD-spelled English name), `ebrd_region`
@@ -39,26 +39,26 @@
 #'
 #' @examples
 #' df <- data.frame(country = c("Kazakhstan", "Germany", "Kosovo", "United States"))
-#' ebrdize(df)
-#' ebrdize(df, comparators = c("Advanced Economies"))
+#' ebrdo(df)
+#' ebrdo(df, comparators = c("Advanced Economies"))
 #' @export
-ebrdize <- function(.data, country = NULL, comparators = "Advanced Europe",
+ebrdo <- function(.data, country = NULL, comparators = "Advanced Europe",
                     advanced = "Advanced Europe", abbreviate = FALSE,
                     columns = c("coo", "name", "region", "transition", "combined"),
                     col_names = NULL, origin = NULL, warn = TRUE, ...) {
-  UseMethod("ebrdize")
+  UseMethod("ebrdo")
 }
 
 #' @export
-ebrdize.default <- function(.data, country = NULL, ...) {
+ebrdo.default <- function(.data, country = NULL, ...) {
   cli::cli_abort(c(
-    "EBRDize: don't know how to {.fn ebrdize} an object of class {.cls {class(.data)}}.",
+    "EBRDo: don't know how to {.fn ebrdo} an object of class {.cls {class(.data)}}.",
     "i" = "Supported: data frame, tibble, {.pkg data.table}, lazy {.pkg dbplyr}/duckdb table, {.pkg duckplyr} frame."
   ))
 }
 
 #' @export
-ebrdize.data.frame <- function(.data, country = NULL, comparators = "Advanced Europe",
+ebrdo.data.frame <- function(.data, country = NULL, comparators = "Advanced Europe",
                                advanced = "Advanced Europe", abbreviate = FALSE,
                                columns = c("coo", "name", "region", "transition", "combined"),
                                col_names = NULL, origin = NULL, warn = TRUE, ...) {
@@ -74,7 +74,7 @@ ebrdize.data.frame <- function(.data, country = NULL, comparators = "Advanced Eu
 
 # data.table: return a modified COPY; the caller's table is left untouched.
 #' @export
-ebrdize.data.table <- function(.data, country = NULL, comparators = "Advanced Europe",
+ebrdo.data.table <- function(.data, country = NULL, comparators = "Advanced Europe",
                                advanced = "Advanced Europe", abbreviate = FALSE,
                                columns = c("coo", "name", "region", "transition", "combined"),
                                col_names = NULL, origin = NULL, warn = TRUE, ...) {
@@ -92,7 +92,7 @@ ebrdize.data.table <- function(.data, country = NULL, comparators = "Advanced Eu
 # Lazy dbplyr/duckdb table: resolve the distinct country values in R, copy the small
 # mapping into the database, and left-join it back so the pipeline stays lazy.
 #' @export
-ebrdize.tbl_lazy <- function(.data, country = NULL, comparators = "Advanced Europe",
+ebrdo.tbl_lazy <- function(.data, country = NULL, comparators = "Advanced Europe",
                              advanced = "Advanced Europe", abbreviate = FALSE,
                              columns = c("coo", "name", "region", "transition", "combined"),
                              col_names = NULL, origin = NULL, warn = TRUE, ...) {
@@ -108,7 +108,7 @@ ebrdize.tbl_lazy <- function(.data, country = NULL, comparators = "Advanced Euro
   )
   con <- dbplyr::remote_con(.data)
   .ebrd_cache$n <- (.ebrd_cache$n %||% 0L) + 1L
-  tmp_name <- paste0("ebrdize_map_", .ebrd_cache$n)
+  tmp_name <- paste0("ebrdo_map_", .ebrd_cache$n)
   remote <- dplyr::copy_to(con, mapping, name = tmp_name, temporary = TRUE,
                            overwrite = TRUE)
   dplyr::left_join(.data, remote, by = cc)

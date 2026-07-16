@@ -1,11 +1,11 @@
-# Generate ebrdize_xwalk.dta, the bundled reference crosswalk for the Stata `ebrdize`
-# command. Reuses the installed R `EBRDize` package so the Stata data stays in sync with
+# Generate ebrdo_xwalk.dta, the bundled reference crosswalk for the Stata `ebrdo`
+# command. Reuses the installed R `EBRDo` package so the Stata data stays in sync with
 # the Julia and R ports. Run with: Rscript data-raw/build_xwalk.R
 #
 # Output: one row per normalized lookup key -> ISO3 + the per-country classification.
 
 suppressMessages({
-  library(EBRDize)
+  library(EBRDo)
   library(countrycode)
   library(dplyr)
 })
@@ -18,8 +18,8 @@ pkg_dir <- if (length(.script)) {
 } else {
   getwd()
 }
-out_keys <- file.path(pkg_dir, "ebrdize_keys.dta")   # normalized key -> ISO3
-out_class <- file.path(pkg_dir, "ebrdize_class.dta")  # ISO3 -> classification
+out_keys <- file.path(pkg_dir, "ebrdo_keys.dta")   # normalized key -> ISO3
+out_class <- file.path(pkg_dir, "ebrdo_class.dta")  # ISO3 -> classification
 
 `%notin%` <- function(x, t) !(x %in% t)
 blank_na <- function(x) ifelse(is.na(x), "", x)
@@ -31,22 +31,22 @@ cl <- codelist |>
 universe <- union(cl$iso3, "KOS")
 
 # ---- per-ISO3 classification (one row per country) --------------------------
-sets <- EBRDize:::comparator_sets()
+sets <- EBRDo:::comparator_sets()
 inset <- function(iso3, s) as.integer(iso3 %in% s)
 
 cls <- tibble(iso3 = universe) |>
   mutate(
-    xw_coo       = inset(iso3, EBRDize:::coo_iso3),
-    xw_name      = EBRDize::ebrd_name(iso3, origin = "iso3c", warn = FALSE),
-    xw_region    = unname(EBRDize:::region_map[iso3]),
-    xw_trans     = unname(EBRDize:::transition_map[iso3]),
+    xw_coo       = inset(iso3, EBRDo:::coo_iso3),
+    xw_name      = EBRDo::ebrd_name(iso3, origin = "iso3c", warn = FALSE),
+    xw_region    = unname(EBRDo:::region_map[iso3]),
+    xw_trans     = unname(EBRDo:::transition_map[iso3]),
     xw_adv_eur   = inset(iso3, sets[["Advanced Europe"]]),
     xw_adv_econ  = inset(iso3, sets[["Advanced Economies"]]),
     xw_imf_ae    = inset(iso3, sets[["IMF Advanced Economies"]]),
     xw_imf_emde  = inset(iso3, sets[["IMF EMDEs"]]),
     xw_imf_emmie = inset(iso3, sets[["IMF EMMIEs"]]),
     xw_imf_lidc  = inset(iso3, sets[["IMF LIDCs"]]),
-    xw_ebrd_eu   = inset(iso3, EBRDize:::ebrd_eu),
+    xw_ebrd_eu   = inset(iso3, EBRDo:::ebrd_eu),
     xw_emerg_eur = inset(iso3, sets[["EBRD Emerging Europe"]]),
     xw_region    = blank_na(xw_region),
     xw_trans     = blank_na(xw_trans)
@@ -94,8 +94,8 @@ keys <- bind_rows(
   mk(cl$name_en, cl$iso3, 4L),                               # canonical English name
   mk(cls$xw_name, cls$iso3, 5L),                             # EBRD-spelled name
   mk(alt$country.name.alt, alt$iso3, 6L),                    # 24.7k alternates
-  mk(names(EBRDize:::kosovo_aliases), unname(EBRDize:::kosovo_aliases), 2L),
-  mk(names(EBRDize:::name_overrides), unname(EBRDize:::name_overrides), 4L),
+  mk(names(EBRDo:::kosovo_aliases), unname(EBRDo:::kosovo_aliases), 2L),
+  mk(names(EBRDo:::name_overrides), unname(EBRDo:::name_overrides), 4L),
   # broaden matching: additional official/English name columns from the codelist
   extra_keys
 )
@@ -129,9 +129,9 @@ resolved <- filter(resolved, !is.na(iso3))
 # ---- write two slim files ---------------------------------------------------
 # Keys file: normalized key -> ISO3 (the bulk; ~29k rows, 2 columns).
 keys_out <- resolved |>
-  transmute(ebrdize_key = key, xw_iso3 = iso3) |>
-  arrange(ebrdize_key)
-stopifnot(!anyDuplicated(keys_out$ebrdize_key))
+  transmute(ebrdo_key = key, xw_iso3 = iso3) |>
+  arrange(ebrdo_key)
+stopifnot(!anyDuplicated(keys_out$ebrdo_key))
 
 # Class file: ISO3 -> classification (one row per country).
 class_out <- cls |>

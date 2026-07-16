@@ -6,9 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Implemented. The behaviour spec in **[What the package builds](#what-the-package-builds)** below remains authoritative for *what* the columns mean; the sections below describe *how* it is built.
 
-Public API (all exported): `ebrdize` / `ebrdize!` (the Tables.jl umbrella, modeled on `CountryCodes.add_country_codes`), plus scalar/vector classifiers `is_ebrd_coo`, `ebrd_name`, `ebrd_region`, `transition_group`, `combined_group`, and the introspector `ebrd_comparator_groups`. `ebrd_coo` is `Union{Int,Missing}` (1 / 0 / `missing`); name and group columns are `Union{String,Missing}`.
+Public API (all exported): `ebrdo` / `ebrdo!` (the Tables.jl umbrella, modeled on `CountryCodes.add_country_codes`), plus scalar/vector classifiers `is_ebrd_coo`, `ebrd_name`, `ebrd_region`, `transition_group`, `combined_group`, and the introspector `ebrd_comparator_groups`. `ebrd_coo` is `Union{Int,Missing}` (1 / 0 / `missing`); name and group columns are `Union{String,Missing}`.
 
-Source layout (`src/`): `reference_data.jl` (all `const` tables + loud validation, resolved to ISO3 in `__init__`), `canonicalize.jl` (input → canonical ISO3, once-per-unique), `names.jl`, `classify.jl` (COO/region/transition/combined + the data-driven comparator conflict engine), `tables.jl` (the umbrella). DataFrames support is the `ext/EBRDizeDataFramesExt.jl` weak-dependency extension. Internal canonical key is ISO3 with Kosovo as `"KOS"`; all common Kosovo codes/names (`XKX`, `XK`, `KV`, `RKS`, `"Kosovo"`, …) are accepted as input. Reference-data correctness is pinned in `test/test_reference_data.jl`.
+Source layout (`src/`): `reference_data.jl` (all `const` tables + loud validation, resolved to ISO3 in `__init__`), `canonicalize.jl` (input → canonical ISO3, once-per-unique), `names.jl`, `classify.jl` (COO/region/transition/combined + the data-driven comparator conflict engine), `tables.jl` (the umbrella). DataFrames support is the `ext/EBRDoDataFramesExt.jl` weak-dependency extension. Internal canonical key is ISO3 with Kosovo as `"KOS"`; all common Kosovo codes/names (`XKX`, `XK`, `KV`, `RKS`, `"Kosovo"`, …) are accepted as input. Reference-data correctness is pinned in `test/test_reference_data.jl`.
 
 ### Commands
 
@@ -21,7 +21,7 @@ julia -e 'using JuliaFormatter; format(".")'                                    
 
 ## Purpose
 
-`EBRDize.jl` harmonizes countries in the **EBRD** (European Bank for Reconstruction and Development) style and augments any [Tables.jl](https://github.com/JuliaData/Tables.jl)-compatible table with an EBRD-spelled country name, a Country-of-Operation indicator, and EBRD/IMF group columns. The group memberships and special spellings below are EBRD/IMF reference data and are hard-coded as such — they are not user-supplied.
+`EBRDo.jl` harmonizes countries in the **EBRD** (European Bank for Reconstruction and Development) style and augments any [Tables.jl](https://github.com/JuliaData/Tables.jl)-compatible table with an EBRD-spelled country name, a Country-of-Operation indicator, and EBRD/IMF group columns. The group memberships and special spellings below are EBRD/IMF reference data and are hard-coded as such — they are not user-supplied.
 
 ## What the package builds
 
@@ -149,7 +149,7 @@ This package is a sibling of `../../CountryCodes.jl` and `../../WBData.jl` (unde
 
 ## Project layout (target)
 
-Follow the standard registered-package shape used by the siblings: `Project.toml` with `[deps]`/`[weakdeps]`/`[extensions]`/`[compat]` and a `[targets] test = [...]` block; `src/EBRDize.jl` as the module root that `include`s focused single-purpose files and declares `__init__`; `ext/` for the DataFrames extension; and `test/runtests.jl` that `include`s per-topic `test_*.jl` files inside one top-level `@testset`. Target `julia = "1.10"`.
+Follow the standard registered-package shape used by the siblings: `Project.toml` with `[deps]`/`[weakdeps]`/`[extensions]`/`[compat]` and a `[targets] test = [...]` block; `src/EBRDo.jl` as the module root that `include`s focused single-purpose files and declares `__init__`; `ext/` for the DataFrames extension; and `test/runtests.jl` that `include`s per-topic `test_*.jl` files inside one top-level `@testset`. Target `julia = "1.10"`.
 
 ## Development commands
 
@@ -169,6 +169,6 @@ julia --project -e 'using TestEnv; TestEnv.activate(); include("test/test_groups
 julia -e 'using JuliaFormatter; format(".")'
 ```
 
-Interactive development: start `julia --project`, then `using Revise, EBRDize` for hot-reloaded edits. `TestEnv`, `JuliaFormatter`, and `Revise` are expected in the global environment, not package deps.
+Interactive development: start `julia --project`, then `using Revise, EBRDo` for hot-reloaded edits. `TestEnv`, `JuliaFormatter`, and `Revise` are expected in the global environment, not package deps.
 
 > Tip: if you make `test/runtests.jl` filter `ARGS`, single files can be run with `Pkg.test(; test_args=["groups"])`. The siblings don't do this yet.

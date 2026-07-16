@@ -2,25 +2,25 @@
 
 ## Installation
 
-`EBRDize` depends on `CountryCodes`. Until both are registered, add them by path/URL:
+`EBRDo` depends on `CountryCodes`. Until both are registered, add them by path/URL:
 
 ```julia
 using Pkg
 Pkg.add(url = "https://github.com/angrahed/CountryCodes.jl")
-Pkg.add(url = "https://github.com/angrahed/EBRDize", subdir = "julia")
+Pkg.add(url = "https://github.com/angrahed/EBRDo", subdir = "julia")
 ```
 
 ## The umbrella function
 
-`ebrdize` adds every classification column in one call. The country column may hold
+`ebrdo` adds every classification column in one call. The country column may hold
 ISO2, ISO3, or country names — the scheme is inferred, or you can set `origin_scheme`.
 
 ```jldoctest
-julia> using EBRDize
+julia> using EBRDo
 
 julia> nt = (iso3c = ["KAZ", "DEU", "KOS", "USA"],);
 
-julia> out = ebrdize(nt, :iso3c);
+julia> out = ebrdo(nt, :iso3c);
 
 julia> out.ebrd_coo
 4-element Vector{Union{Missing, Int64}}:
@@ -40,13 +40,13 @@ julia> out.ebrd_name
 (`ebrd_coo` is `Union{Missing, Int}` and every name/group column is
 `Union{Missing, String}`, so unresolved rows are always `missing`.)
 
-With `DataFrames` loaded, `ebrdize` on a `DataFrame` returns a `DataFrame`:
+With `DataFrames` loaded, `ebrdo` on a `DataFrame` returns a `DataFrame`:
 
 ```julia
-using DataFrames, EBRDize
+using DataFrames, EBRDo
 df = DataFrame(iso3c = ["KAZ", "DEU", "KOS"])
-ebrdize(df, :iso3c)
-ebrdize!(df, :iso3c)            # in place
+ebrdo(df, :iso3c)
+ebrdo!(df, :iso3c)            # in place
 ```
 
 ## Single-value helpers
@@ -54,7 +54,7 @@ ebrdize!(df, :iso3c)            # in place
 Each column has a standalone classifier that accepts a scalar or a vector:
 
 ```jldoctest
-julia> using EBRDize
+julia> using EBRDo
 
 julia> is_ebrd_coo("Kazakhstan")
 1

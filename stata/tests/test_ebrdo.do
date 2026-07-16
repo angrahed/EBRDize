@@ -1,11 +1,11 @@
-*! test_ebrdize.do  --  assertion-based test suite for the ebrdize command
-* Run in batch:  stata-mp -b do tests/test_ebrdize.do   (then inspect the .log)
+*! test_ebrdo.do  --  assertion-based test suite for the ebrdo command
+* Run in batch:  stata-mp -b do tests/test_ebrdo.do   (then inspect the .log)
 
 clear all
 set more off
 
 * Put the package directory on the adopath. Run this do-file from the stata/ folder
-* (e.g. `stata-mp -b do tests/test_ebrdize.do`) so the package and its .dta are found.
+* (e.g. `stata-mp -b do tests/test_ebrdo.do`) so the package and its .dta are found.
 local here = subinstr("`c(pwd)'", "/tests", "", .)
 adopath ++ "`here'"
 
@@ -31,7 +31,7 @@ input str30 country byte exp_coo str40 exp_name str40 exp_reg str40 exp_tr str40
 "Wakanda"      . ""                    ""                                     ""                     ""
 end
 
-ebrdize country
+ebrdo country
 assert ebrd_coo         == exp_coo
 assert ebrd_name        == exp_name
 assert ebrd_region      == exp_reg
@@ -46,7 +46,7 @@ input str10 iso
 "TUR"
 "CIV"
 end
-ebrdize iso
+ebrdo iso
 assert ebrd_name == "Türkiye"        if iso == "TUR"
 assert ebrd_region == "Türkiye"      if iso == "TUR"
 assert ebrd_name == `"Côte d'Ivoire"' if iso == "CIV"
@@ -62,7 +62,7 @@ input str10 iso
 "HRV"
 "ARM"
 end
-ebrdize iso, comparators("Advanced Economies") abbreviate
+ebrdo iso, comparators("Advanced Economies") abbreviate
 assert ebrd_region == "Advanced Economies" if inlist(iso,"USA","JPN")
 assert ebrd_region == "CEB"                 if iso == "HRV"
 assert ebrd_region == "EEC"                 if iso == "ARM"
@@ -74,7 +74,7 @@ clear
 input str10 iso
 "USA"
 end
-ebrdize iso, advanced("Advanced Economies")
+ebrdo iso, advanced("Advanced Economies")
 assert combined_group == "Advanced Economies" if iso == "USA"
 display as result "TEST 4 PASSED"
 
@@ -84,7 +84,7 @@ clear
 input str10 iso
 "DEU"
 end
-capture ebrdize iso, comparators("Advanced Europe" "Advanced Economies")
+capture ebrdo iso, comparators("Advanced Europe" "Advanced Economies")
 assert _rc != 0
 * disjoint selection must NOT error
 clear
@@ -92,7 +92,7 @@ input str10 iso
 "CHN"
 "BGD"
 end
-capture ebrdize iso, comparators("IMF EMMIEs" "IMF LIDCs")
+capture ebrdo iso, comparators("IMF EMMIEs" "IMF LIDCs")
 assert _rc == 0
 assert ebrd_region == "IMF EMMIEs" if iso == "CHN"
 assert ebrd_region == "IMF LIDCs"  if iso == "BGD"
@@ -105,16 +105,16 @@ input str10 iso
 "KAZ"
 "DEU"
 end
-ebrdize iso, iso3(myiso)
+ebrdo iso, iso3(myiso)
 assert myiso == "KAZ" if iso == "KAZ"
 * re-running without replace must error
-capture ebrdize iso
+capture ebrdo iso
 assert _rc != 0
 * with replace it must succeed
-ebrdize iso, replace
+ebrdo iso, replace
 assert ebrd_coo == 1 if iso == "KAZ"
 * prefix
-ebrdize iso, prefix(x_)
+ebrdo iso, prefix(x_)
 assert x_ebrd_coo == 1 if iso == "KAZ"
 display as result "TEST 6 PASSED"
 
@@ -124,7 +124,7 @@ clear
 input str10 iso
 "DEU"
 end
-capture ebrdize iso, comparators("Not A Group")
+capture ebrdo iso, comparators("Not A Group")
 assert _rc != 0
 display as result "TEST 7 PASSED"
 
@@ -135,7 +135,7 @@ input str20 ebrd_name
 "Kazakhstan"
 "Germany"
 end
-capture ebrdize ebrd_name, replace
+capture ebrdo ebrd_name, replace
 assert _rc == 0
 assert _N == 2
 assert ebrd_coo == 1 in 1
@@ -151,11 +151,11 @@ input str10 iso
 "USA"
 end
 gen long origrow = _n
-capture ebrdize iso, comparators("Advanced Europe" "Advanced Economies")
+capture ebrdo iso, comparators("Advanced Europe" "Advanced Economies")
 assert _rc != 0
 assert origrow == _n            // row order untouched
 assert _N == 3
-capture confirm variable ebrdize_key
+capture confirm variable ebrdo_key
 assert _rc != 0                 // no leftover temp vars
 capture confirm variable xw_iso3
 assert _rc != 0
@@ -164,7 +164,7 @@ clear
 input str10 iso
 "KAZ"
 end
-capture ebrdize iso, comparators("Advanced Europe" "Advanced Economies")
+capture ebrdo iso, comparators("Advanced Europe" "Advanced Economies")
 assert _rc != 0
 display as result "TEST 9 PASSED"
 
@@ -176,7 +176,7 @@ input str20 cname
 "Germany"
 end
 encode cname, gen(cnum)
-ebrdize cnum
+ebrdo cnum
 assert ebrd_coo == 1 in 1
 assert ebrd_coo == 0 in 2
 display as result "TEST 10 PASSED"
@@ -187,9 +187,9 @@ clear
 input str10 iso
 "DEU"
 end
-ebrdize iso, comparators("  Advanced Europe  ")
+ebrdo iso, comparators("  Advanced Europe  ")
 assert ebrd_region == "Advanced Europe"
-ebrdize iso, comparators("") replace
+ebrdo iso, comparators("") replace
 assert ebrd_region == "Advanced Europe"   // empty -> default
 display as result "TEST 11 PASSED"
 
@@ -199,13 +199,13 @@ clear
 input str10 iso
 "KAZ"
 end
-capture ebrdize iso, iso3(ebrd_coo)
+capture ebrdo iso, iso3(ebrd_coo)
 assert _rc != 0
-ebrdize iso, iso3(myiso)
+ebrdo iso, iso3(myiso)
 assert myiso == "KAZ"
-capture ebrdize iso if iso == "KAZ"
+capture ebrdo iso if iso == "KAZ"
 assert _rc != 0
-capture ebrdize iso in 1
+capture ebrdo iso in 1
 assert _rc != 0
 display as result "TEST 12 PASSED"
 
@@ -219,7 +219,7 @@ input str40 cname
 "Palestine"
 "Ivory Coast"
 end
-ebrdize cname
+ebrdo cname
 assert ebrd_name == "Russia" in 2
 assert ebrd_coo == 0 in 1                  // Korea, not a COO, but resolved
 assert ebrd_name == "Tanzania" in 3
@@ -237,7 +237,7 @@ input str10 iso
 "DEU"
 end
 sort iso
-ebrdize iso
+ebrdo iso
 assert "`: sortedby'" == "iso"
 display as result "TEST 14 PASSED"
 

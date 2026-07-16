@@ -1,6 +1,6 @@
 # EBRD classifications over a canonical ISO3. Each exported helper accepts a vector of
 # country identifiers (ISO2 / ISO3 / name) and returns a vector, sharing the per-ISO3
-# logic with the `ebrdize()` umbrella through the `*_from_iso3()` builders.
+# logic with the `ebrdo()` umbrella through the `*_from_iso3()` builders.
 
 # ----- internal per-ISO3 column builders -------------------------------------
 
@@ -123,7 +123,7 @@ ebrd_comparator_groups <- function() {
 #'
 #' Vectorised helpers that classify a vector of country identifiers (ISO2, ISO3, or
 #' country name) in the EBRD style. They share resolution and reference data with
-#' [ebrdize()] and are convenient inside `dplyr::mutate()` or `data.table` `:=`.
+#' [ebrdo()] and are convenient inside `dplyr::mutate()` or `data.table` `:=`.
 #'
 #' @param x A vector of country identifiers (ISO2, ISO3, or country names).
 #' @param origin Optional coding scheme of `x` (`"iso3c"`, `"iso2c"`, or

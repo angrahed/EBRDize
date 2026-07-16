@@ -1,11 +1,11 @@
-# EBRDize.jl
+# EBRDo.jl
 
 Harmonize countries in the **EBRD** (European Bank for Reconstruction and
 Development) style and augment any [Tables.jl](https://github.com/JuliaData/Tables.jl)
 table with EBRD indicators and group variables.
 
 Given a table with one country column — in ISO2, ISO3, or country-name form —
-`EBRDize` adds:
+`EBRDo` adds:
 
 | Column | Meaning |
 |---|---|
@@ -19,14 +19,14 @@ Non-COO **comparator** groups (Advanced Europe, IMF aggregates, …) can be plac
 alongside the EBRD groups, and are configurable.
 
 ```julia
-using DataFrames, EBRDize
+using DataFrames, EBRDo
 
 df = DataFrame(country = ["Kazakhstan", "Germany", "Kosovo", "United States"])
-ebrdize(df, :country; comparators = ["Advanced Economies"])
+ebrdo(df, :country; comparators = ["Advanced Economies"])
 ```
 
 Country harmonization (ISO2 ↔ ISO3 ↔ name) is delegated to the sibling package
-[CountryCodes.jl](https://github.com/angrahed/CountryCodes.jl); `EBRDize` adds only
+[CountryCodes.jl](https://github.com/angrahed/CountryCodes.jl); `EBRDo` adds only
 the EBRD/IMF classification layer on top.
 
 See [Getting started](getting_started.md), [Groups & comparators](groups.md), and

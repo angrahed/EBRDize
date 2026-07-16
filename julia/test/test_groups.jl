@@ -1,4 +1,4 @@
-using EBRDize
+using EBRDo
 using Test
 
 @testset "region vs transition groups" begin

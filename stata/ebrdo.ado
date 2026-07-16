@@ -1,13 +1,13 @@
-*! version 0.2.0  ebrdize : harmonize countries in the EBRD style
+*! version 0.2.0  ebrdo : harmonize countries in the EBRD style
 *! Anton Grahed
 
-program define ebrdize
+program define ebrdo
     version 14.0
     syntax varname [if] [in] [, COMParators(string asis) ADVanced(string asis) ///
         ABBReviate PREfix(name) ISO3(name) replace ]
 
     if `"`if'"' != "" | `"`in'"' != "" {
-        di as error "ebrdize: {bf:if}/{bf:in} are not allowed; ebrdize classifies all observations."
+        di as error "ebrdo: {bf:if}/{bf:in} are not allowed; ebrdo classifies all observations."
         exit 198
     }
     local cvar `varlist'
@@ -26,7 +26,7 @@ program define ebrdize
     * iso3() must not collide with one of the five fixed output names
     if "`iso3'" != "" {
         if `: list iso3 in fixedout' {
-            di as error "ebrdize: {bf:iso3(`iso3')} collides with an output variable name."
+            di as error "ebrdo: {bf:iso3(`iso3')} collides with an output variable name."
             exit 198
         }
     }
@@ -43,14 +43,14 @@ program define ebrdize
     }
 
     * ---- reserved temporary names -----------------------------------------
-    capture confirm new variable ebrdize_key
+    capture confirm new variable ebrdo_key
     if _rc {
-        di as error "ebrdize needs a temporary variable {bf:ebrdize_key}; please rename your variable"
+        di as error "ebrdo needs a temporary variable {bf:ebrdo_key}; please rename your variable"
         exit 110
     }
     capture ds xw_*
     if "`r(varlist)'" != "" {
-        di as error "ebrdize needs temporary variables {bf:xw_*}; please rename your variables"
+        di as error "ebrdo needs temporary variables {bf:xw_*}; please rename your variables"
         exit 110
     }
 
@@ -73,7 +73,7 @@ program define ebrdize
     forvalues i = 1/`nsel' {
         _ebrd_groupflag `"`g`i''"'
         if "`s(flag)'" == "" {
-            di as error `"ebrdize: unknown comparator group "`g`i''""'
+            di as error `"ebrdo: unknown comparator group "`g`i''""'
             di as error `"valid groups: "Advanced Europe" "Advanced Economies" "IMF Advanced Economies" "IMF EMDEs" "IMF EMMIEs" "IMF LIDCs" "EBRD Emerging Europe""'
             exit 198
         }
@@ -87,7 +87,7 @@ program define ebrdize
     local adv = ustrtrim("`adv'")
     if "`adv'" == "" local adv "Advanced Europe"
     if !inlist("`adv'", "Advanced Europe", "Advanced Economies", "IMF Advanced Economies") {
-        di as error `"ebrdize: advanced() must be one of "Advanced Europe" "Advanced Economies" "IMF Advanced Economies""'
+        di as error `"ebrdo: advanced() must be one of "Advanced Europe" "Advanced Economies" "IMF Advanced Economies""'
         exit 198
     }
     _ebrd_groupflag "`adv'"
@@ -95,34 +95,34 @@ program define ebrdize
     local advlabel "`adv'"
 
     * ---- locate the reference datasets ------------------------------------
-    * Search the adopath; fall back to the directory holding ebrdize.ado.
-    quietly findfile ebrdize_keys.dta
+    * Search the adopath; fall back to the directory holding ebrdo.ado.
+    quietly findfile ebrdo_keys.dta
     local xwkeys `"`r(fn)'"'
     if `"`xwkeys'"' == "" {
-        quietly findfile ebrdize.ado
+        quietly findfile ebrdo.ado
         if `"`r(fn)'"' != "" {
             local adodir = substr(`"`r(fn)'"', 1, ///
-                length(`"`r(fn)'"') - length("ebrdize.ado"))
-            capture confirm file `"`adodir'ebrdize_keys.dta"'
-            if !_rc local xwkeys `"`adodir'ebrdize_keys.dta"'
+                length(`"`r(fn)'"') - length("ebrdo.ado"))
+            capture confirm file `"`adodir'ebrdo_keys.dta"'
+            if !_rc local xwkeys `"`adodir'ebrdo_keys.dta"'
         }
     }
     if `"`xwkeys'"' == "" {
-        di as error "ebrdize: reference dataset {bf:ebrdize_keys.dta} not found."
+        di as error "ebrdo: reference dataset {bf:ebrdo_keys.dta} not found."
         di as error `"Put the package directory on the adopath, e.g.:"'
-        di as error `"    {bf:adopath ++ "<path to EBRDize/stata>"}"'
+        di as error `"    {bf:adopath ++ "<path to EBRDo/stata>"}"'
         exit 601
     }
     local xwdir = substr(`"`xwkeys'"', 1, ///
-        length(`"`xwkeys'"') - length("ebrdize_keys.dta"))
-    local xwclass `"`xwdir'ebrdize_class.dta"'
+        length(`"`xwkeys'"') - length("ebrdo_keys.dta"))
+    local xwclass `"`xwdir'ebrdo_class.dta"'
     capture confirm file `"`xwclass'"'
     if _rc {
-        quietly findfile ebrdize_class.dta
+        quietly findfile ebrdo_class.dta
         local xwclass `"`r(fn)'"'
     }
     if `"`xwclass'"' == "" {
-        di as error "ebrdize: reference dataset {bf:ebrdize_class.dta} not found."
+        di as error "ebrdo: reference dataset {bf:ebrdo_class.dta} not found."
         exit 601
     }
 
@@ -141,7 +141,7 @@ program define ebrdize
         }
         restore
         if `nconf' > 0 {
-            di as error "ebrdize: comparator groups overlap; each country may fall in at most one selected group."
+            di as error "ebrdo: comparator groups overlap; each country may fall in at most one selected group."
             foreach b of local bad {
                 di as error "    conflict: `b'"
             }
@@ -167,7 +167,7 @@ program define ebrdize
     else {
         quietly gen `key' = ustrlower(ustrtrim(`cvar'))
     }
-    rename `key' ebrdize_key
+    rename `key' ebrdo_key
 
     * now that the input is captured, overwriting outputs is safe (even if the country
     * variable's own name collides with an output name)
@@ -178,7 +178,7 @@ program define ebrdize
     }
 
     * ---- merge: key -> ISO3 -> classification -----------------------------
-    quietly merge m:1 ebrdize_key using `"`xwkeys'"', ///
+    quietly merge m:1 ebrdo_key using `"`xwkeys'"', ///
         keep(master match) keepusing(xw_iso3) nogenerate
     quietly merge m:1 xw_iso3 using `"`xwclass'"', ///
         keep(master match) nogenerate keepusing(xw_coo xw_name xw_region ///
@@ -223,7 +223,7 @@ program define ebrdize
 
     quietly compress `outname' `outreg' `outtrans' `outcomb'
     capture drop xw_*
-    drop ebrdize_key
+    drop ebrdo_key
     if "`presort'" != "" {
         sort `presort'
     }
@@ -236,7 +236,7 @@ program define ebrdize
     local nun = r(N)
     quietly count
     local nclass = r(N) - `nun'
-    di as text "ebrdize: classified " as result `nclass' as text " of " ///
+    di as text "ebrdo: classified " as result `nclass' as text " of " ///
         as result r(N) as text " observations (" as result `nun' as text " unresolved)."
 end
 

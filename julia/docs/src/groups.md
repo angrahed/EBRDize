@@ -24,7 +24,7 @@ from the region grouping: Bulgaria and Romania move from South-eastern Europe in
 Balkans**.
 
 ```jldoctest
-julia> using EBRDize
+julia> using EBRDo
 
 julia> ebrd_region("BGR"), transition_group("BGR")
 ("South-eastern Europe", "EBRD-EU")
@@ -40,7 +40,7 @@ into a group, controlled by the `comparators` keyword (a vector of strings). The
 default is `["Advanced Europe"]`. The accepted groups are:
 
 ```jldoctest
-julia> using EBRDize
+julia> using EBRDo
 
 julia> ebrd_comparator_groups()
 7-element Vector{String}:
@@ -65,7 +65,7 @@ EMMIEs ∪ IMF LIDCs, without any hand-maintained conflict table:
 
 ```julia
 julia> ebrd_region("DEU"; comparators = ["Advanced Europe", "Advanced Economies"])
-ERROR: ArgumentError: EBRDize: comparator groups overlap; each country may fall in at
+ERROR: ArgumentError: EBRDo: comparator groups overlap; each country may fall in at
 most one selected group. Conflicts — Germany (DEU): Advanced Europe & Advanced
 Economies; ...
 ```
@@ -73,7 +73,7 @@ Economies; ...
 Disjoint selections are fine:
 
 ```jldoctest
-julia> using EBRDize
+julia> using EBRDo
 
 julia> ebrd_region("CHN"; comparators = ["IMF EMMIEs", "IMF LIDCs"])
 "IMF EMMIEs"
@@ -86,7 +86,7 @@ EBRD-EU → EBRD Emerging Europe → the chosen `advanced` bucket → IMF EMMIEs
 LIDCs, and `missing` otherwise:
 
 ```jldoctest
-julia> using EBRDize
+julia> using EBRDo
 
 julia> combined_group(["BGR", "UKR", "DEU", "CHN", "BGD"])
 5-element Vector{Union{Missing, String}}:

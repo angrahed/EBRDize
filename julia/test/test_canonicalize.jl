@@ -1,4 +1,4 @@
-using EBRDize
+using EBRDo
 using Test
 
 # Input format independence: ISO2, ISO3, and country name resolve to the same

@@ -7,7 +7,7 @@ const _DEFAULT_NAMES = (coo = :ebrd_coo, name = :ebrd_name, region = :ebrd_regio
 
 function _columntable(table)
     Tables.istable(table) || throw(ArgumentError(
-        "ebrdize: input is not Tables.jl-compatible (got $(typeof(table)))"))
+        "ebrdo: input is not Tables.jl-compatible (got $(typeof(table)))"))
     return Tables.columntable(table)
 end
 
@@ -25,7 +25,7 @@ function _ebrd_columns(iso3, comparators, advanced, abbreviate, columns, out_nam
     pairs = Pair{Symbol, AbstractVector}[]
     for key in columns
         haskey(builders, key) || throw(ArgumentError(
-            "ebrdize: unknown column $key. Valid: $(keys(builders))"))
+            "ebrdo: unknown column $key. Valid: $(keys(builders))"))
         push!(pairs, out_names[key] => builders[key]())
     end
     return pairs
@@ -36,12 +36,12 @@ function _warn_overwrite(existing, additions, warn)
     warn || return nothing
     clash = [n for (n, _) in additions if n in existing]
     isempty(clash) ||
-        @warn "EBRDize: overwriting existing column(s)" columns=clash
+        @warn "EBRDo: overwriting existing column(s)" columns=clash
     return nothing
 end
 
 """
-    ebrdize(table, country_column::Symbol; kwargs...) -> NamedTuple
+    ebrdo(table, country_column::Symbol; kwargs...) -> NamedTuple
 
 Add EBRD classification columns to any Tables.jl-compatible `table`, keyed on
 `country_column` (values in ISO2, ISO3, or country-name form). Returns a
@@ -64,26 +64,26 @@ Columns added (default names): `:ebrd_coo` (1/0/`missing`), `:ebrd_name`,
 
 # Examples
 ```julia
-using DataFrames, EBRDize
+using DataFrames, EBRDo
 df = DataFrame(iso3c = ["KAZ", "DEU", "KOS"])
-DataFrame(ebrdize(df, :iso3c))
-ebrdize(df, :iso3c; comparators = ["Advanced Economies"], abbreviate = true)
+DataFrame(ebrdo(df, :iso3c))
+ebrdo(df, :iso3c; comparators = ["Advanced Economies"], abbreviate = true)
 ```
 """
-function ebrdize(table, country_column::Symbol; kwargs...)
-    _ebrdize(table, country_column; kwargs...)
+function ebrdo(table, country_column::Symbol; kwargs...)
+    _ebrdo(table, country_column; kwargs...)
 end
 
 # Core implementation, returning a column-table NamedTuple. The DataFrames extension
 # wraps this to return a `DataFrame` for `DataFrame` input.
-function _ebrdize(table, country_column::Symbol; origin_scheme = nothing,
+function _ebrdo(table, country_column::Symbol; origin_scheme = nothing,
         comparators = ["Advanced Europe"], advanced = "Advanced Europe",
         abbreviate::Bool = false,
         columns = (:coo, :name, :region, :transition, :combined),
         names::NamedTuple = NamedTuple(), warn::Bool = true)
     cols = _columntable(table)
     haskey(cols, country_column) || throw(ArgumentError(
-        "ebrdize: column :$country_column not found in table. " *
+        "ebrdo: column :$country_column not found in table. " *
         "Available: $(propertynames(cols))"))
     out_names = merge(_DEFAULT_NAMES, names)
     iso3 = _canonical(cols[country_column]; origin_scheme, column = country_column, warn)
@@ -95,12 +95,12 @@ function _ebrdize(table, country_column::Symbol; origin_scheme = nothing,
 end
 
 """
-    ebrdize!(table, country_column::Symbol; kwargs...) -> table
+    ebrdo!(table, country_column::Symbol; kwargs...) -> table
 
-In-place variant of [`ebrdize`](@ref) for `DataFrame` and any input supporting column
+In-place variant of [`ebrdo`](@ref) for `DataFrame` and any input supporting column
 assignment. Returns `table`. Accepts the same keyword arguments.
 """
-function ebrdize!(table, country_column::Symbol; origin_scheme = nothing,
+function ebrdo!(table, country_column::Symbol; origin_scheme = nothing,
         comparators = ["Advanced Europe"], advanced = "Advanced Europe",
         abbreviate::Bool = false,
         columns = (:coo, :name, :region, :transition, :combined),
