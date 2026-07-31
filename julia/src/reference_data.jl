@@ -10,7 +10,7 @@
 # ----- EBRD Countries of Operation (ISO3, spec table order) ------------------
 
 const _COO_LIST = ["KAZ", "KGZ", "MNG", "TJK", "TKM", "UZB",                      # Central Asia
-    "HRV", "CZE", "EST", "HUN", "LVA", "LTU", "POL", "SVK", "SVN", # CEB
+    "HRV", "EST", "HUN", "LVA", "LTU", "POL", "SVK", "SVN",        # CEB
     "ARM", "AZE", "GEO", "MDA", "UKR",                             # EEC
     "ALB", "BIH", "BGR", "KOS", "MNE", "MKD", "ROU", "SRB",        # South-eastern Europe
     "EGY", "JOR", "LBN", "MAR", "TUN", "PSE", "IRQ",               # SEMED
@@ -20,9 +20,10 @@ const _COO_LIST = ["KAZ", "KGZ", "MNG", "TJK", "TKM", "UZB",                    
 const _COO = Set(_COO_LIST)
 
 # ----- EBRD-spelled names (ISO3 => name) -------------------------------------
-# COO spellings come straight from the spec's COO table; the three non-COO entries
-# are the special spellings the spec calls out. Everything else falls through to
-# CountryCodes `country_name_en`.
+# COO spellings come straight from the spec's COO table. Czechia's spelling is
+# retained after its March 2026 exit from EBRD operations, alongside the three other
+# non-COO spellings the spec calls out. Everything else falls through to CountryCodes
+# `country_name_en`.
 
 const _EBRD_NAME = Dict("KAZ" => "Kazakhstan", "KGZ" => "Kyrgyz Republic",
     "MNG" => "Mongolia", "TJK" => "Tajikistan", "TKM" => "Turkmenistan",
@@ -43,7 +44,7 @@ const _EBRD_NAME = Dict("KAZ" => "Kazakhstan", "KGZ" => "Kyrgyz Republic",
 
 # ----- Official EBRD region groups (ISO3 => region) --------------------------
 
-const _CEB = ["HRV", "CZE", "EST", "HUN", "LVA", "LTU", "POL", "SVK", "SVN"]
+const _CEB = ["HRV", "EST", "HUN", "LVA", "LTU", "POL", "SVK", "SVN"]
 const _CENTRAL_ASIA = ["KAZ", "KGZ", "MNG", "TJK", "TKM", "UZB"]
 const _EEC = ["ARM", "AZE", "GEO", "MDA", "UKR"]
 const _SEE = ["ALB", "BIH", "BGR", "KOS", "MNE", "MKD", "ROU", "SRB"]
@@ -61,7 +62,7 @@ const _REGION = Dict{String, String}(
 
 # ----- Transition Report groups (ISO3 => group) ------------------------------
 
-const _EBRD_EU_LIST = ["BGR", "HRV", "CZE", "EST", "HUN", "LVA", "LTU", "POL",
+const _EBRD_EU_LIST = ["BGR", "HRV", "EST", "HUN", "LVA", "LTU", "POL",
     "ROU", "SVK", "SVN"]
 const _WESTERN_BALKANS = ["ALB", "BIH", "KOS", "MNE", "MKD", "SRB"]
 

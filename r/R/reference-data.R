@@ -11,7 +11,7 @@
 
 coo_iso3 <- c(
   "KAZ", "KGZ", "MNG", "TJK", "TKM", "UZB",                       # Central Asia
-  "HRV", "CZE", "EST", "HUN", "LVA", "LTU", "POL", "SVK", "SVN",  # CEB
+  "HRV", "EST", "HUN", "LVA", "LTU", "POL", "SVK", "SVN",         # CEB
   "ARM", "AZE", "GEO", "MDA", "UKR",                             # EEC
   "ALB", "BIH", "BGR", "KOS", "MNE", "MKD", "ROU", "SRB",         # South-eastern Europe
   "EGY", "JOR", "LBN", "MAR", "TUN", "PSE", "IRQ",               # SEMED
@@ -20,9 +20,10 @@ coo_iso3 <- c(
 )
 
 # ----- EBRD-spelled names (ISO3 -> name) -------------------------------------
-# COO spellings come straight from the spec's COO table; the three non-COO entries are
-# the special spellings the spec calls out. Everything else falls through to
-# countrycode's country.name.en.
+# COO spellings come straight from the spec's COO table. Czechia's spelling is retained
+# after its March 2026 exit from EBRD operations, alongside the three other non-COO
+# spellings the spec calls out. Everything else falls through to countrycode's
+# country.name.en.
 
 ebrd_name_map <- c(
   KAZ = "Kazakhstan", KGZ = "Kyrgyz Republic", MNG = "Mongolia",
@@ -43,7 +44,7 @@ ebrd_name_map <- c(
 
 # ----- EBRD region groups ----------------------------------------------------
 
-ceb <- c("HRV", "CZE", "EST", "HUN", "LVA", "LTU", "POL", "SVK", "SVN")
+ceb <- c("HRV", "EST", "HUN", "LVA", "LTU", "POL", "SVK", "SVN")
 central_asia <- c("KAZ", "KGZ", "MNG", "TJK", "TKM", "UZB")
 eec <- c("ARM", "AZE", "GEO", "MDA", "UKR")
 see <- c("ALB", "BIH", "BGR", "KOS", "MNE", "MKD", "ROU", "SRB")
@@ -64,7 +65,7 @@ region_map <- c(
 
 # ----- Transition Report groups ----------------------------------------------
 
-ebrd_eu_list <- c("BGR", "HRV", "CZE", "EST", "HUN", "LVA", "LTU", "POL",
+ebrd_eu_list <- c("BGR", "HRV", "EST", "HUN", "LVA", "LTU", "POL",
                   "ROU", "SVK", "SVN")
 western_balkans <- c("ALB", "BIH", "KOS", "MNE", "MKD", "SRB")
 

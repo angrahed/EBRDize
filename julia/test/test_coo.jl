@@ -6,6 +6,7 @@ using Test
     @test is_ebrd_coo("KOS") == 1
     @test is_ebrd_coo("EGY") == 1
     @test is_ebrd_coo("TUR") == 1
+    @test is_ebrd_coo("CZE") == 0
     @test is_ebrd_coo("USA") == 0
     @test is_ebrd_coo("DEU") == 0
     @test is_ebrd_coo("IRL") == 0

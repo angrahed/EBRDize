@@ -35,4 +35,6 @@ def test_non_coo_and_unresolved_are_na():
     # A non-COO country not in the default comparator (Advanced Europe) -> NA.
     assert pd.isna(ebrd_region("USA", warn=False))
     assert pd.isna(transition_group("USA", warn=False))
+    assert pd.isna(ebrd_region("CZE", warn=False))
+    assert pd.isna(transition_group("CZE", warn=False))
     assert pd.isna(ebrd_region("Wakanda", warn=False))

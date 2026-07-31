@@ -1,6 +1,7 @@
 test_that("static reference tables are internally consistent", {
   expect_true(validate_reference_data())
-  expect_equal(length(coo_iso3), 42L)
+  expect_equal(length(coo_iso3), 41L)
+  expect_false("CZE" %in% coo_iso3)
   expect_true("KOS" %in% coo_iso3)
   expect_setequal(names(region_map), coo_iso3)
   expect_setequal(names(transition_map), coo_iso3)

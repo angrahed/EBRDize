@@ -16,7 +16,7 @@ from __future__ import annotations
 
 COO_ISO3 = [
     "KAZ", "KGZ", "MNG", "TJK", "TKM", "UZB",                       # Central Asia
-    "HRV", "CZE", "EST", "HUN", "LVA", "LTU", "POL", "SVK", "SVN",  # CEB
+    "HRV", "EST", "HUN", "LVA", "LTU", "POL", "SVK", "SVN",         # CEB
     "ARM", "AZE", "GEO", "MDA", "UKR",                              # EEC
     "ALB", "BIH", "BGR", "KOS", "MNE", "MKD", "ROU", "SRB",         # South-eastern Europe
     "EGY", "JOR", "LBN", "MAR", "TUN", "PSE", "IRQ",                # SEMED
@@ -25,9 +25,10 @@ COO_ISO3 = [
 ]
 
 # ----- EBRD-spelled names (ISO3 -> name) -------------------------------------
-# COO spellings come straight from the spec's COO table; the three non-COO entries are
-# the special spellings the spec calls out. Everything else falls through to
-# country_converter's short English name.
+# COO spellings come straight from the spec's COO table. Czechia's spelling is retained
+# after its March 2026 exit from EBRD operations, alongside the three other non-COO
+# spellings the spec calls out. Everything else falls through to country_converter's
+# short English name.
 
 EBRD_NAME_MAP = {
     "KAZ": "Kazakhstan", "KGZ": "Kyrgyz Republic", "MNG": "Mongolia",
@@ -48,7 +49,7 @@ EBRD_NAME_MAP = {
 
 # ----- EBRD region groups ----------------------------------------------------
 
-CEB = ["HRV", "CZE", "EST", "HUN", "LVA", "LTU", "POL", "SVK", "SVN"]
+CEB = ["HRV", "EST", "HUN", "LVA", "LTU", "POL", "SVK", "SVN"]
 CENTRAL_ASIA = ["KAZ", "KGZ", "MNG", "TJK", "TKM", "UZB"]
 EEC = ["ARM", "AZE", "GEO", "MDA", "UKR"]
 SEE = ["ALB", "BIH", "BGR", "KOS", "MNE", "MKD", "ROU", "SRB"]
@@ -73,7 +74,7 @@ REGION_MAP = {
 
 # ----- Transition Report groups ----------------------------------------------
 
-EBRD_EU_LIST = ["BGR", "HRV", "CZE", "EST", "HUN", "LVA", "LTU", "POL",
+EBRD_EU_LIST = ["BGR", "HRV", "EST", "HUN", "LVA", "LTU", "POL",
                 "ROU", "SVK", "SVN"]
 WESTERN_BALKANS = ["ALB", "BIH", "KOS", "MNE", "MKD", "SRB"]
 

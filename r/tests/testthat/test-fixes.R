@@ -29,7 +29,7 @@ test_that("EBRD spellings round-trip", {
   expect_equal(ebrd_name("Taipei China"), "Taipei China")
   expect_equal(ebrd_name("Hong Kong SAR"), "Hong Kong SAR")
   nm <- ebrd_name(c("KGZ", "PSE", "TWN", "HKG", "CZE", "TUR"))
-  expect_equal(ebrd_coo(nm), c(1L, 1L, 0L, 0L, 1L, 1L))
+  expect_equal(ebrd_coo(nm), c(1L, 1L, 0L, 0L, 0L, 1L))
 })
 
 test_that("numeric input resolves as ISO-numeric only", {

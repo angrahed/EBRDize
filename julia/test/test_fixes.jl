@@ -20,7 +20,7 @@ end
     @test ebrd_name("Taipei China") == "Taipei China"
     @test ebrd_name("Hong Kong SAR") == "Hong Kong SAR"
     nm = ebrd_name(["KGZ", "PSE", "TWN", "HKG", "CZE", "TUR"])
-    @test is_ebrd_coo(nm) == [1, 1, 0, 0, 1, 1]
+    @test is_ebrd_coo(nm) == [1, 1, 0, 0, 0, 1]
 end
 
 @testset "fixes: numeric as ISO-numeric only" begin

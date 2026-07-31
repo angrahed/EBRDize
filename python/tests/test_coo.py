@@ -6,7 +6,7 @@ from ebrdo.reference_data import COO_ISO3
 
 def test_basic_flags(vals):
     assert vals(ebrd_coo(["KAZ", "KOS", "EGY", "TUR"], warn=False)) == [1, 1, 1, 1]
-    assert vals(ebrd_coo(["USA", "DEU", "IRL"], warn=False)) == [0, 0, 0]
+    assert vals(ebrd_coo(["CZE", "USA", "DEU", "IRL"], warn=False)) == [0, 0, 0, 0]
 
 
 def test_unresolved_is_na():

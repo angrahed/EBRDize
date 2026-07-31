@@ -22,7 +22,7 @@ input str30 country byte exp_coo str40 exp_name str40 exp_reg str40 exp_tr str40
 "Kosovo"       1 "Kosovo"              "South-eastern Europe"                 "Western Balkans"      "EBRD Emerging Europe"
 "XKX"          1 "Kosovo"              "South-eastern Europe"                 "Western Balkans"      "EBRD Emerging Europe"
 "BGR"          1 "Bulgaria"            "South-eastern Europe"                 "EBRD-EU"              "EBRD-EU"
-"CZE"          1 "Czechia"             "Central Europe and the Baltic states" "EBRD-EU"              "EBRD-EU"
+"CZE"          0 "Czechia"             ""                                     ""                     ""
 "TWN"          0 "Taipei China"        ""                                     ""                     ""
 "HKG"          0 "Hong Kong SAR"       ""                                     ""                     ""
 "PSE"          1 "West Bank and Gaza"  "Southern and Eastern Mediterranean"   "Southern and Eastern Mediterranean" ""

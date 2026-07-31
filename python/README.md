@@ -106,12 +106,12 @@ R's `countrycode` / Julia's `CountryCodes.jl`.
 
 ### Known differences
 
-* **Non-COO fallback names.** The 42 Countries of Operation and the special non-COO
-  spellings (Taipei China, Hong Kong SAR, Macao SAR) use EBRD's own spellings and are
-  identical across all ports. For *other* non-COO countries, `ebrd_name` falls through to
-  `country_converter`'s short English name, which may differ slightly from `countrycode`'s
-  (e.g. `COD` → "DR Congo", `COG` → "Congo Republic", `SWZ` → "Eswatini"). This only
-  affects the `ebrd_name` of countries outside EBRD's region.
+* **Non-COO fallback names.** The 41 Countries of Operation and retained non-COO
+  spellings (Czechia, Taipei China, Hong Kong SAR, Macao SAR) use EBRD's own spellings
+  and are identical across all ports. For *other* non-COO countries, `ebrd_name` falls
+  through to `country_converter`'s short English name, which may differ slightly from
+  `countrycode`'s (e.g. `COD` → "DR Congo", `COG` → "Congo Republic", `SWZ` →
+  "Eswatini"). This only affects the `ebrd_name` of countries outside EBRD's region.
 * A handful of exotic name inputs may resolve differently than the R/Julia ports where
   `country_converter`'s regex matcher disagrees with `countrycode`'s.
 

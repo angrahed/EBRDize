@@ -14,7 +14,8 @@ def test_validate_reference_data():
 
 
 def test_coo_count_and_membership():
-    assert len(COO_ISO3) == 42
+    assert len(COO_ISO3) == 41
+    assert "CZE" not in COO_ISO3
     assert "KOS" in COO_ISO3
 
 

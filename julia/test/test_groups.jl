@@ -36,5 +36,7 @@ end
     # Non-COO outside the selected comparators → missing.
     @test ismissing(ebrd_region("USA"))
     @test ismissing(transition_group("USA"))
+    @test ismissing(ebrd_region("CZE"))
+    @test ismissing(transition_group("CZE"))
     @test ismissing(ebrd_region("Wakanda"; warn = false))
 end

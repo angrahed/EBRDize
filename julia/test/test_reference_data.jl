@@ -6,7 +6,8 @@ using Test
 
 @testset "reference data: static consistency" begin
     @test EBRDo._validate_reference_data() === nothing
-    @test length(EBRDo._COO) == 42
+    @test length(EBRDo._COO) == 41
+    @test !("CZE" in EBRDo._COO)
     @test "KOS" in EBRDo._COO
     @test Set(keys(EBRDo._REGION)) == EBRDo._COO
     @test Set(keys(EBRDo._TRANSITION)) == EBRDo._COO

@@ -50,7 +50,7 @@ error.
 ## One source of truth, verified parity
 
 All ports derive their reference data from a single curated definition built on
-`countrycode`/`CountryCodes`/`country_converter`. That definition covers the 42 Countries
+`countrycode`/`CountryCodes`/`country_converter`. That definition covers the 41 Countries
 of Operation, the EBRD/Transition/IMF groupings, the special spellings, and the Kosovo
 handling. The Stata crosswalk and the Julia/R/Python lookup tables are all generated from
 it. A cross-port parity test runs the same adversarial inputs (mixed schemes, accents,

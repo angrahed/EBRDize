@@ -29,5 +29,7 @@ test_that("abbreviation shortens only the four abbreviated labels", {
 test_that("non-COO and unresolved groups are NA", {
   expect_true(is.na(ebrd_region("USA")))
   expect_true(is.na(transition_group("USA")))
+  expect_true(is.na(ebrd_region("CZE")))
+  expect_true(is.na(transition_group("CZE")))
   expect_true(is.na(suppressWarnings(ebrd_region("Wakanda"))))
 })

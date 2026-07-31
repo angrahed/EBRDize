@@ -40,7 +40,6 @@ The input table has one country column in any of ISO2, ISO3, or country-name for
 | TKM | Turkmenistan |
 | UZB | Uzbekistan |
 | HRV | Croatia |
-| CZE | Czechia |
 | EST | Estonia |
 | HUN | Hungary |
 | LVA | Latvia |
@@ -90,7 +89,7 @@ An English country-name column derived through `CountryCodes.jl` (seamless ISO2 
 
 The official EBRD grouping of its COOs (one column):
 
-- **Central Europe and the Baltic states** (CEB): Croatia, Czechia, Estonia, Hungary, Latvia, Lithuania, Poland, Slovakia, Slovenia
+- **Central Europe and the Baltic states** (CEB): Croatia, Estonia, Hungary, Latvia, Lithuania, Poland, Slovakia, Slovenia
 - **Central Asia**: Kazakhstan, Kyrgyz Republic, Mongolia, Tajikistan, Turkmenistan, Uzbekistan
 - **Eastern Europe and the Caucasus** (EEC): Armenia, Azerbaijan, Georgia, Moldova, Ukraine
 - **South-eastern Europe**: Albania, Bosnia and Herzegovina, Bulgaria, Kosovo, Montenegro, North Macedonia, Romania, Serbia
@@ -102,7 +101,7 @@ The official EBRD grouping of its COOs (one column):
 
 The grouping used in EBRD's flagship *Transition Report* (one column):
 
-- **EBRD-EU**: Bulgaria, Croatia, Czechia, Estonia, Hungary, Latvia, Lithuania, Poland, Romania, Slovakia, Slovenia
+- **EBRD-EU**: Bulgaria, Croatia, Estonia, Hungary, Latvia, Lithuania, Poland, Romania, Slovakia, Slovenia
 - **Central Asia**: Kazakhstan, Kyrgyz Republic, Mongolia, Tajikistan, Turkmenistan, Uzbekistan
 - **Eastern Europe and the Caucasus** (EEC): Armenia, Azerbaijan, Georgia, Moldova, Ukraine
 - **Western Balkans**: Albania, Bosnia and Herzegovina, Kosovo, Montenegro, North Macedonia, Serbia

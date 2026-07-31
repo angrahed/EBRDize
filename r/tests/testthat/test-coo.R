@@ -3,6 +3,7 @@ test_that("ebrd_coo flags Countries of Operation", {
   expect_equal(ebrd_coo("KOS"), 1L)
   expect_equal(ebrd_coo("EGY"), 1L)
   expect_equal(ebrd_coo("TUR"), 1L)
+  expect_equal(ebrd_coo("CZE"), 0L)
   expect_equal(ebrd_coo("USA"), 0L)
   expect_equal(ebrd_coo("DEU"), 0L)
   expect_equal(ebrd_coo("IRL"), 0L)
