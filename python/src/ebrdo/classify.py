@@ -166,6 +166,11 @@ def _box(results, index, is_scalar, dtype):
 
 # ----- exported vector helpers -----------------------------------------------
 
+def ebrd_coos() -> list[str]:
+    """EBRD Countries of Operation by name, in canonical reference order."""
+    return [EBRD_NAME_MAP[code] for code in COO_ISO3]
+
+
 def ebrd_comparator_groups():
     """Accepted comparator group names, in display order."""
     return list(COMPARATOR_ORDER)

@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Implemented. The behaviour spec in **[What the package builds](#what-the-package-builds)** below remains authoritative for *what* the columns mean; the sections below describe *how* it is built.
 
-Public API (all exported): `ebrdo` / `ebrdo!` (the Tables.jl umbrella, modeled on `CountryCodes.add_country_codes`), plus scalar/vector classifiers `is_ebrd_coo`, `ebrd_name`, `ebrd_region`, `transition_group`, `combined_group`, and the introspector `ebrd_comparator_groups`. `ebrd_coo` is `Union{Int,Missing}` (1 / 0 / `missing`); name and group columns are `Union{String,Missing}`.
+Public API (all exported): `ebrdo` / `ebrdo!` (the Tables.jl umbrella, modeled on `CountryCodes.add_country_codes`), plus scalar/vector classifiers `is_ebrd_coo`, `ebrd_name`, `ebrd_region`, `transition_group`, `combined_group`, and the introspectors `ebrd_coos` and `ebrd_comparator_groups`. `ebrd_coo` is `Union{Int,Missing}` (1 / 0 / `missing`); name and group columns are `Union{String,Missing}`.
 
 Source layout (`src/`): `reference_data.jl` (all `const` tables + loud validation, resolved to ISO3 in `__init__`), `canonicalize.jl` (input → canonical ISO3, once-per-unique), `names.jl`, `classify.jl` (COO/region/transition/combined + the data-driven comparator conflict engine), `tables.jl` (the umbrella). DataFrames support is the `ext/EBRDoDataFramesExt.jl` weak-dependency extension. Internal canonical key is ISO3 with Kosovo as `"KOS"`; all common Kosovo codes/names (`XKX`, `XK`, `KV`, `RKS`, `"Kosovo"`, …) are accepted as input. Reference-data correctness is pinned in `test/test_reference_data.jl`.
 

@@ -53,6 +53,16 @@ Requires Python ≥ 3.10, `pandas` ≥ 2.0, and `country_converter` ≥ 1.0.
 
 ## Usage
 
+### List the EBRD Countries of Operation
+
+`ebrd_coos()` returns the 41 country names with EBRD spellings, in the package's
+canonical reference order. Each call returns a fresh list.
+
+```python
+ebrdo.ebrd_coos()
+# ["Kazakhstan", "Kyrgyz Republic", "Mongolia", ..., "Senegal", "Ghana"]
+```
+
 ### The `ebrdo()` umbrella
 
 ```python

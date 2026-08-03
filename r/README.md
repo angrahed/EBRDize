@@ -60,6 +60,14 @@ It works the same on a tibble, a `data.table` (returns a modified copy,
 leaving the original untouched), and a duckdb table, whether that is a
 lazy `dbplyr` table (joined back in SQL, stays lazy) or a `duckplyr` frame.
 
+Use `ebrd_coos()` to retrieve all 41 Countries of Operation as
+EBRD-spelled names, in the package's canonical reference order:
+
+``` r
+ebrd_coos()[1:4]
+#> [1] "Kazakhstan"      "Kyrgyz Republic" "Mongolia"        "Tajikistan"
+```
+
 Vectorised helpers are handy inside `mutate()` / `data.table`:
 
 ``` r

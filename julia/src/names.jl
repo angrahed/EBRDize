@@ -10,6 +10,19 @@ function _ebrd_name_one(iso3)
     return CountryCodes.countrycode(iso3, :iso3c => :country_name_en; warn = false)
 end
 
+"""
+    ebrd_coos() -> Vector{String}
+
+Return the EBRD-spelled country names of all 41 EBRD Countries of Operation, in
+the package's canonical reference order. Each call returns a new vector.
+
+# Examples
+```julia
+ebrd_coos()[1:3]                      # ["Kazakhstan", "Kyrgyz Republic", "Mongolia"]
+```
+"""
+ebrd_coos() = [_EBRD_NAME[iso3] for iso3 in _COO_LIST]
+
 # Display name for error messages: EBRD name if known, else the raw code.
 _display_name(iso3) = something(_ebrd_name_one(iso3), iso3)
 

@@ -7,6 +7,7 @@ using PrecompileTools
 export ebrdo,
        ebrdo!,
        is_ebrd_coo,
+       ebrd_coos,
        ebrd_name,
        ebrd_region,
        transition_group,

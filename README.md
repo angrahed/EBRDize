@@ -112,6 +112,7 @@ df = DataFrame(country = ["Kazakhstan", "Germany", "Kosovo"])
 ebrdo(df, :country)                      # adds the five columns
 is_ebrd_coo("Kazakhstan")                  # 1
 ebrd_name("TUR")                           # "Türkiye"
+ebrd_coos()                                 # all 41 COO names, in reference order
 ```
 
 ```r
@@ -120,6 +121,7 @@ library(EBRDo)
 df <- data.frame(country = c("Kazakhstan", "Germany", "Kosovo"))
 ebrdo(df)                                # country column auto-detected
 ebrd_region(c("DEU", "POL"), comparators = "Advanced Economies")
+ebrd_coos()                              # all 41 COO names, in reference order
 ```
 
 ```python
@@ -128,6 +130,7 @@ import pandas as pd, ebrdo
 df = pd.DataFrame({"country": ["Kazakhstan", "Germany", "Kosovo"]})
 ebrdo.ebrdo(df)                          # country column auto-detected
 ebrdo.ebrd_name("TUR")                   # "Türkiye"
+ebrdo.ebrd_coos()                        # all 41 COO names, in reference order
 ```
 
 ```stata

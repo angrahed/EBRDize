@@ -23,5 +23,6 @@ combined_group
 ## Introspection
 
 ```@docs
+ebrd_coos
 ebrd_comparator_groups
 ```

@@ -70,3 +70,20 @@ julia> ebrd_region(["DEU", "POL", "EGY"])
 ```
 
 Anything that cannot be resolved to a country becomes `missing` (`ebrd_coo` too).
+
+## List all Countries of Operation
+
+`ebrd_coos()` returns the 41 country names using EBRD spellings and the package's
+canonical reference order. The returned vector is a fresh copy and can be modified
+without affecting later calls.
+
+```jldoctest
+julia> ebrd_coos()[1:3]
+3-element Vector{String}:
+ "Kazakhstan"
+ "Kyrgyz Republic"
+ "Mongolia"
+
+julia> length(ebrd_coos())
+41
+```

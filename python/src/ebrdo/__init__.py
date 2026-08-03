@@ -15,6 +15,7 @@ from .classify import (
     combined_group,
     ebrd_comparator_groups,
     ebrd_coo,
+    ebrd_coos,
     ebrd_name,
     ebrd_region,
     transition_group,
@@ -29,6 +30,7 @@ __version__ = "0.1.0"
 __all__ = [
     "ebrdo",
     "ebrd_coo",
+    "ebrd_coos",
     "is_ebrd_coo",
     "ebrd_name",
     "ebrd_region",

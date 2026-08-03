@@ -1,7 +1,7 @@
 import pandas as pd
 
-from ebrdo import ebrd_coo, is_ebrd_coo
-from ebrdo.reference_data import COO_ISO3
+from ebrdo import ebrd_coo, ebrd_coos, is_ebrd_coo
+from ebrdo.reference_data import COO_ISO3, EBRD_NAME_MAP
 
 
 def test_basic_flags(vals):
@@ -34,3 +34,26 @@ def test_scalar_returns_scalar():
     assert ebrd_coo("KAZ", warn=False) == 1
     assert ebrd_coo("USA", warn=False) == 0
     assert pd.isna(ebrd_coo("Wakanda", warn=False))
+
+
+def test_ebrd_coos_matches_canonical_reference_order():
+    assert ebrd_coos() == [EBRD_NAME_MAP[code] for code in COO_ISO3]
+
+
+def test_ebrd_coos_contains_41_unique_names_with_ebrd_spellings():
+    names = ebrd_coos()
+    assert len(names) == 41
+    assert len(set(names)) == 41
+    assert all(isinstance(name, str) for name in names)
+    assert {"Türkiye", "Côte d'Ivoire", "West Bank and Gaza", "Kosovo"} <= set(names)
+    assert "Czechia" not in names
+
+
+def test_every_name_returned_by_ebrd_coos_is_classified_as_a_coo(vals):
+    assert vals(ebrd_coo(ebrd_coos(), warn=False)) == [1] * 41
+
+
+def test_ebrd_coos_returns_a_fresh_list():
+    names = ebrd_coos()
+    names.pop()
+    assert len(ebrd_coos()) == 41

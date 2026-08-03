@@ -108,6 +108,19 @@ comparator_plan <- function(selected) {
 
 # ----- exported vector helpers -----------------------------------------------
 
+#' EBRD Countries of Operation
+#'
+#' Return the current EBRD Countries of Operation as EBRD-spelled country names,
+#' in the package's canonical reference order.
+#'
+#' @return An unnamed character vector of country names.
+#' @export
+#' @examples
+#' ebrd_coos()
+ebrd_coos <- function() {
+  unname(ebrd_name_map[coo_iso3])
+}
+
 #' Accepted comparator group names
 #'
 #' @return A character vector of the comparator group names accepted by the

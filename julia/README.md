@@ -40,10 +40,15 @@ Standalone classifiers accept a scalar or a vector in any input format:
 
 ```julia
 is_ebrd_coo("Kazakhstan")              # 1
+ebrd_coos()                            # all 41 COO names in canonical reference order
 ebrd_name("TUR")                       # "Türkiye"
 ebrd_region(["DEU", "POL"])            # ["Advanced Europe", "Central Europe and the Baltic states"]
 combined_group("UKR")                  # "EBRD Emerging Europe"
 ```
+
+`ebrd_coos()` returns a fresh `Vector{String}` of EBRD-spelled country names on
+each call, including forms such as `"Türkiye"`, `"Côte d'Ivoire"`, and
+`"West Bank and Gaza"`.
 
 ## What it does
 
