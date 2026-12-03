@@ -1,0 +1,32 @@
+Package: EBRDo
+Title: Harmonize Countries in the EBRD Style
+Version: 0.0.0.9000
+Authors@R:
+    person("Anton", "Grahed", , "184412719+angrahed@users.noreply.github.com", role = c("aut", "cre"))
+Description: Harmonize countries in the European Bank for Reconstruction and
+    Development (EBRD) style and augment a data frame with EBRD indicators and
+    group variables: a Country-of-Operation dummy, an EBRD-spelled country name,
+    the official EBRD region group, the Transition Report group, and a combined
+    group column. Works with tibbles, base data frames, 'data.table', and
+    'duckdb' (lazy 'dbplyr' tables and 'duckplyr' frames). Country code and name
+    harmonization is delegated to the 'countrycode' package.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Imports:
+    cli,
+    countrycode,
+    dplyr,
+    rlang
+Suggests:
+    data.table,
+    DBI,
+    dbplyr,
+    duckdb,
+    duckplyr,
+    testthat (>= 3.0.0),
+    tibble
+Config/testthat/edition: 3
+URL: https://github.com/angrahed/EBRDo, https://github.com/angrahed/EBRDo/tree/main/r
+BugReports: https://github.com/angrahed/EBRDo/issues

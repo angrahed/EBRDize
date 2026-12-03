@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use EBRDo, please cite it as below."
+title: "EBRDo: Harmonize countries in the EBRD style (Julia, R, Python, and Stata)"
+abstract: >-
+  EBRDo harmonizes countries in the European Bank for Reconstruction and
+  Development (EBRD) style and augments a table with EBRD indicators and group
+  variables: a Country-of-Operation dummy, an EBRD-spelled country name, the
+  official EBRD region group, the Transition Report group, and a combined group
+  column. The same tool is provided in Julia, R, Python, and Stata, generated
+  from one source of truth and verified to produce identical classifications.
+type: software
+authors:
+  - family-names: Grahed
+    given-names: Anton
+version: "0.1.0"
+date-released: "2026-06-28"
+license: MIT
+repository-code: "https://github.com/angrahed/EBRDo"
+keywords:
+  - EBRD
+  - country codes
+  - harmonization
+  - transition economies
+  - Julia
+  - R
+  - Python
+  - Stata

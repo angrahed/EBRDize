@@ -1,0 +1,4 @@
+v 3
+d EBRDo -- EBRD country harmonization for Stata
+d Anton Grahed
+p ebrdo  Harmonize countries in the EBRD style

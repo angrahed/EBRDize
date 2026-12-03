@@ -1,0 +1,16 @@
+v 3
+d ebrdo: Harmonize countries in the EBRD style
+d
+d Adds EBRD indicators and group variables (Country-of-Operation dummy,
+d EBRD-spelled name, region group, Transition Report group, combined group)
+d to a dataset, keyed on a country variable in ISO2/ISO3/numeric/name form.
+d The Stata companion to the Julia (EBRDo.jl) and R (EBRDo) packages.
+d
+d Requires: Stata 14 or later.
+d Distribution-Date: 20260628
+d Author: Anton Grahed
+d
+f ebrdo.ado
+f ebrdo.sthlp
+f ebrdo_keys.dta
+f ebrdo_class.dta

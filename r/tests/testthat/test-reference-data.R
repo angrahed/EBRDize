@@ -1,0 +1,31 @@
+test_that("static reference tables are internally consistent", {
+  expect_true(validate_reference_data())
+  expect_equal(length(coo_iso3), 41L)
+  expect_false("CZE" %in% coo_iso3)
+  expect_true("KOS" %in% coo_iso3)
+  expect_setequal(names(region_map), coo_iso3)
+  expect_setequal(names(transition_map), coo_iso3)
+  expect_true(all(coo_iso3 %in% names(ebrd_name_map)))
+  expect_true(all(ebrd_eu %in% coo_iso3))
+  expect_true(all(emerging_europe %in% coo_iso3))
+})
+
+test_that("comparator names resolve and sets are correct", {
+  s <- comparator_sets()
+  expect_setequal(names(s), ebrd_comparator_groups())
+  expect_false("IRL" %in% s[["IMF Advanced Economies"]])
+  expect_true(all(s[["Advanced Europe"]] %in% s[["Advanced Economies"]]))
+  expect_equal(length(s[["Advanced Europe"]]), 16L)
+  expect_true("USA" %in% s[["Advanced Economies"]])
+  expect_false("USA" %in% s[["Advanced Europe"]])
+  expect_setequal(s[["EBRD Emerging Europe"]], emerging_europe)
+})
+
+test_that("pinned name resolutions guard against upstream re-maps", {
+  expect_equal(unname(resolve_name_vec("Kosovo")), "KOS")
+  expect_equal(unname(resolve_name_vec("Republic of Congo")), "COG")
+  expect_equal(unname(resolve_name_vec("Republic of the Congo")), "COG")
+  expect_equal(unname(resolve_name_vec("Democratic Republic of the Congo")), "COD")
+  expect_equal(unname(resolve_name_vec("Korea")), "KOR")
+  expect_equal(unname(resolve_name_vec("Micronesia")), "FSM")
+})

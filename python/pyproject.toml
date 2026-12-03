@@ -1,0 +1,31 @@
+[project]
+name = "ebrdo"
+version = "0.1.0"
+description = "Harmonize countries in the EBRD style (Python port)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Anton Grahed" }]
+keywords = ["EBRD", "country codes", "harmonization", "transition economies"]
+dependencies = [
+    "pandas>=2.0",
+    "country_converter>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/angrahed/EBRDo"
+Repository = "https://github.com/angrahed/EBRDo/tree/main/python"
+"Bug Tracker" = "https://github.com/angrahed/EBRDo/issues"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ebrdo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,7 @@
+[deps]
+CountryCodes = "f191d75d-338e-4815-abc9-e079f14cc074"
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+EBRDo = "be8a9c58-dd86-4caf-9c4e-f5672febb582"
+
+[compat]
+Documenter = "1"

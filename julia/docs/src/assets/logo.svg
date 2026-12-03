@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">EBRDo.jl</title>
+  <desc id="desc">A hex map of countries from western Europe to Central Asia, with the southern and eastern Mediterranean below, each tile coloured by the group EBRDo puts its country in. Purple, red and green tiles are the EBRD's economies of operation, by region: central Europe and the Baltic states; south-eastern Europe, Türkiye and the southern and eastern Mediterranean; eastern Europe, the Caucasus and Central Asia. Blue tiles are the default comparator group, Advanced Europe, and pale tiles are countries in no selected group.</desc>
+  <!-- Written by docs/make_logo.jl; change the map there. -->
+  <!-- Central Europe and the Baltic states. -->
+  <g fill="#9558B2" stroke="#9558B2" stroke-width="12" stroke-linejoin="round">
+    <path d="M201.4 161.6L174.1 145.8L174.1 114.2L201.4 98.4L228.8 114.2L228.8 145.8Z"/>
+    <path d="M274.2 161.6L246.8 145.8L246.8 114.2L274.2 98.4L301.6 114.2L301.6 145.8Z"/>
+    <path d="M237.8 224.6L210.4 208.8L210.4 177.2L237.8 161.4L265.2 177.2L265.2 208.8Z"/>
+    <path d="M201.4 287.6L174.1 271.8L174.1 240.2L201.4 224.4L228.8 240.2L228.8 271.8Z"/>
+  </g>
+  <!-- South-eastern Europe, Türkiye and the southern and eastern Mediterranean. -->
+  <g fill="#CB3C33" stroke="#CB3C33" stroke-width="12" stroke-linejoin="round">
+    <path d="M274.2 287.6L246.8 271.8L246.8 240.2L274.2 224.4L301.6 240.2L301.6 271.8Z"/>
+    <path d="M237.8 350.6L210.4 334.8L210.4 303.2L237.8 287.4L265.2 303.2L265.2 334.8Z"/>
+    <path d="M310.6 350.6L283.2 334.8L283.2 303.2L310.6 287.4L337.9 303.2L337.9 334.8Z"/>
+    <path d="M55.9 413.6L28.6 397.8L28.6 366.2L55.9 350.4L83.3 366.2L83.3 397.8Z"/>
+    <path d="M128.7 413.6L101.3 397.8L101.3 366.2L128.7 350.4L156.1 366.2L156.1 397.8Z"/>
+    <path d="M274.2 413.6L246.8 397.8L246.8 366.2L274.2 350.4L301.6 366.2L301.6 397.8Z"/>
+    <path d="M346.9 413.6L319.6 397.8L319.6 366.2L346.9 350.4L374.3 366.2L374.3 397.8Z"/>
+  </g>
+  <!-- Eastern Europe and the Caucasus, and Central Asia. -->
+  <g fill="#389826" stroke="#389826" stroke-width="12" stroke-linejoin="round">
+    <path d="M310.6 224.6L283.2 208.8L283.2 177.2L310.6 161.4L337.9 177.2L337.9 208.8Z"/>
+    <path d="M383.3 224.6L355.9 208.8L355.9 177.2L383.3 161.4L410.7 177.2L410.7 208.8Z"/>
+    <path d="M456.1 224.6L428.7 208.8L428.7 177.2L456.1 161.4L483.4 177.2L483.4 208.8Z"/>
+    <path d="M346.9 287.6L319.6 271.8L319.6 240.2L346.9 224.4L374.3 240.2L374.3 271.8Z"/>
+    <path d="M419.7 287.6L392.3 271.8L392.3 240.2L419.7 224.4L447.1 240.2L447.1 271.8Z"/>
+    <path d="M383.3 350.6L355.9 334.8L355.9 303.2L383.3 287.4L410.7 303.2L410.7 334.8Z"/>
+  </g>
+  <!-- Advanced Europe, the default comparator group. -->
+  <g fill="#4063D8" stroke="#4063D8" stroke-width="12" stroke-linejoin="round">
+    <path d="M128.7 161.6L101.3 145.8L101.3 114.2L128.7 98.4L156.1 114.2L156.1 145.8Z"/>
+    <path d="M92.3 224.6L64.9 208.8L64.9 177.2L92.3 161.4L119.7 177.2L119.7 208.8Z"/>
+    <path d="M165.1 224.6L137.7 208.8L137.7 177.2L165.1 161.4L192.4 177.2L192.4 208.8Z"/>
+    <path d="M55.9 287.6L28.6 271.8L28.6 240.2L55.9 224.4L83.3 240.2L83.3 271.8Z"/>
+    <path d="M128.7 287.6L101.3 271.8L101.3 240.2L128.7 224.4L156.1 240.2L156.1 271.8Z"/>
+    <path d="M165.1 350.6L137.7 334.8L137.7 303.2L165.1 287.4L192.4 303.2L192.4 334.8Z"/>
+  </g>
+  <!-- Countries in no selected group. -->
+  <g fill="#E4EAFB" stroke="#E4EAFB" stroke-width="12" stroke-linejoin="round">
+    <path d="M346.9 161.6L319.6 145.8L319.6 114.2L346.9 98.4L374.3 114.2L374.3 145.8Z"/>
+    <path d="M419.7 161.6L392.3 145.8L392.3 114.2L419.7 98.4L447.1 114.2L447.1 145.8Z"/>
+    <path d="M456.1 350.6L428.7 334.8L428.7 303.2L456.1 287.4L483.4 303.2L483.4 334.8Z"/>
+    <path d="M419.7 413.6L392.3 397.8L392.3 366.2L419.7 350.4L447.1 366.2L447.1 397.8Z"/>
+  </g>
+</svg>
